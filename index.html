@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CiC 4.0 소개 — PC 프로토타입 테스트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#fff;font-family:Pretendard,-apple-system,sans-serif;color:#222;overflow-x:hidden;min-width:1280px;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.sec{position:relative;overflow:hidden}
+.sec.bleed::before{content:'';position:absolute;inset:-40px;background:var(--bg) center/100% 100% no-repeat;filter:blur(40px)}
+.stage{position:relative;width:1920px;height:100%;left:50%;margin-left:-960px}
+.plate{position:absolute;left:0;top:0;width:1920px;display:block;user-select:none;pointer-events:none}
+.t{position:absolute;word-break:keep-all;font-feature-settings:normal}
+.g{background:linear-gradient(90deg,#8abeff -14.3%,#579cff 32%,#aa99ff 94.3%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- GNB ---------- */
+#gnb{position:fixed;left:0;right:0;top:0;height:76px;z-index:50;pointer-events:none}
+#gnb .bar{position:relative;max-width:1920px;margin:0 auto;height:76px;display:flex;align-items:center;padding:0 40px;pointer-events:auto;
+  border-radius:100px;transition:max-width .45s cubic-bezier(.2,.7,.2,1),height .45s,margin .45s,background .35s,box-shadow .35s,padding .45s}
+#gnb .logo{width:67px;height:50px;flex:none;display:block;cursor:pointer;transition:width .45s,height .45s}
+#gnb .menu{position:absolute;left:50%;top:6px;transform:translateX(-50%);height:64px;padding:8px 16px;border-radius:100px;display:flex;
+  border:1px solid transparent;transition:background .35s,border-color .35s,box-shadow .35s,top .45s}
+#gnb .menu .cap{position:absolute;top:8px;height:48px;border-radius:999px;background:linear-gradient(90deg,#8abeff -14.3%,#579cff 32%,#aa99ff 94.3%);background:linear-gradient(90deg,#aa99ff 0%,#579cff 57%,#8abeff 100%);
+  opacity:0;transition:left .4s cubic-bezier(.2,.7,.2,1),width .4s cubic-bezier(.2,.7,.2,1),opacity .3s}
+#gnb .menu a{position:relative;height:48px;padding:12px 27px;font-weight:600;font-size:17px;line-height:24px;letter-spacing:-.5px;color:#2e2f33;text-decoration:none;white-space:nowrap;transition:color .3s}
+#gnb .menu a:hover{color:#579cff}
+#gnb.scrolled .menu{background:rgba(255,255,255,.46);border-color:rgba(255,255,255,.4);backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px)}
+#gnb.scrolled.onwhite .menu{background:rgba(255,255,255,.72);border-color:rgba(214,219,226,.6);box-shadow:0 6px 24px rgba(70,90,170,.10)}
+#gnb.scrolled .menu .cap{opacity:1}
+#gnb.scrolled .menu a.on{color:#fff}
+#gnb.modeB.scrolled .bar{max-width:1200px;margin-top:10px;height:70px;padding:0 30px 0 60px;background:#fff;box-shadow:0 8px 30px rgba(70,90,170,.12)}
+#gnb.modeB.scrolled .logo{width:64px;height:48px}
+#gnb.modeB.scrolled .menu{top:2px;background:rgba(255,255,255,.46);border-color:rgba(255,255,255,.4);box-shadow:none;backdrop-filter:none}
+/* language */
+#lang{margin-left:auto;position:relative}
+#lang .sel{width:114px;height:42px;border:1px solid transparent;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;
+  font-weight:500;font-size:15px;letter-spacing:-.4px;transition:border-color .2s,background .2s}
+#lang .sel svg{transition:transform .25s}
+#lang:hover .sel,#lang.open .sel{border-color:#898d9c}
+#lang.open .sel svg{transform:rotate(180deg)}
+#lang ul{position:absolute;right:0;top:50px;width:180px;max-height:360px;overflow:auto;list-style:none;background:#fff;border-radius:12px;padding:6px;
+  box-shadow:0 12px 32px rgba(40,50,90,.16);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .2s,transform .2s}
+#lang.open ul{opacity:1;transform:none;pointer-events:auto}
+#lang li{padding:9px 12px;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer;color:#2e2f33}
+#lang li:hover{background:#f2f4f7}
+#lang li.on{color:#257cff;font-weight:600}
+
+/* ---------- reveal layers ---------- */
+.lay{position:absolute;opacity:0;transform:translateY(16px);transition:opacity .2s ease,transform .2s ease}
+.lay.in{opacity:1;transform:none;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.lay img{display:block;position:absolute}
+.bd{position:absolute}
+
+/* ---------- AI overview tabs ---------- */
+.atab{position:absolute;top:326px;width:386.7px;height:73px}
+.atab .bar{position:absolute;left:0;top:0;right:0;height:3px;background:rgba(214,219,226,.5)}
+.atab .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#222}
+.atab .lb{position:absolute;left:0;top:21px;font-size:19px;line-height:26px;letter-spacing:-.5px;font-weight:500;color:#222}
+.atab.on .lb{font-weight:700}
+.aicard{position:absolute;left:360px;top:431px;width:1200px;height:500px;border-radius:20px;overflow:hidden}
+.morebtn{position:absolute;left:392px;top:851px;width:184px;height:48px;border-radius:100px;background:#fff;box-shadow:0 4px 24px rgba(90,100,152,.25)}
+.morebtn span{position:absolute;left:20px;top:12px;font-size:17px;line-height:24px;font-weight:600;letter-spacing:-.5px}
+.morebtn i{position:absolute;left:144px;top:8px;width:32px;height:32px;border-radius:50%;background:#222;display:grid;place-items:center;transition:transform .25s}
+.morebtn:hover i{transform:translateX(3px)}
+
+/* ---------- learning tabs ---------- */
+#lnWrap{position:absolute;left:360px;top:266px;width:364px;height:580px}
+#lnList{position:absolute;left:17px;top:36px;width:331px;display:flex;flex-direction:column;gap:12px}
+.ltab{width:331px;height:84px;border-radius:12px;padding:14px 16px;flex:none;transition:margin .45s cubic-bezier(.3,.7,.2,1),background .2s}
+.ltab b,.ltab span{display:block;transition:opacity .3s}
+.ltab b{font-size:19px;line-height:26px;letter-spacing:-.5px;font-weight:700;color:#222}
+.ltab span{margin-top:6px;font-size:17px;line-height:24px;letter-spacing:-.5px;font-weight:500;color:#585d72}
+.ltab:not(.on) b,.ltab:not(.on) span{opacity:.4}
+.ltab:not(.on):hover{background:rgba(237,239,242,.5)}
+.ltab:not(.on):hover b,.ltab:not(.on):hover span{opacity:1}
+.ltab.on{margin-bottom:136px;cursor:default}
+#lnProg{position:absolute;left:0;top:36px;width:3px;height:84px;background:#d6dbe2;transition:top .45s cubic-bezier(.3,.7,.2,1)}
+#lnProg i{position:absolute;left:0;top:0;right:0;height:0;background:#222}
+
+/* ---------- accordion ---------- */
+#acc{position:absolute;left:360px;top:266px;width:1200px;height:460px;display:flex;gap:16px}
+#acc .p{position:relative;height:460px;width:200px;border-radius:16px;overflow:hidden;cursor:pointer;flex:none;transition:width .55s cubic-bezier(.3,.7,.2,1)}
+#acc .p.on{width:768px;cursor:default}
+#acc .p img{position:absolute;left:0;top:0;height:460px}
+#acc .p .iOn{width:768px;opacity:0;transition:opacity .3s ease .3s}
+#acc .p.on .iOn{opacity:1;transition:opacity .25s ease 0s}
+#acc .p .iOff{width:200px;opacity:1;transition:opacity .3s ease .3s}
+#acc .p.on .iOff{opacity:0;transition:opacity .2s ease 0s}
+
+/* global CTA button hover */
+.ctaHit{position:absolute;left:1324px;top:739px;width:160px;height:48px;border-radius:100px;cursor:pointer}
+
+/* ---------- test panel ---------- */
+#panel{position:fixed;right:16px;bottom:16px;z-index:99;background:rgba(20,22,30,.86);color:#fff;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.4;width:230px;backdrop-filter:blur(8px)}
+#panel b{display:block;font-size:12px;opacity:.6;font-weight:500;margin:8px 0 6px}
+#panel b:first-of-type{margin-top:0}
+#panel .row{display:flex;gap:6px}
+#panel .row button{flex:1;border-radius:8px;padding:7px 0;background:rgba(255,255,255,.12);color:#fff;text-align:center}
+#panel .row button.on{background:#579cff}
+#panel .x{position:absolute;right:10px;top:6px;width:20px;opacity:.6;color:#fff;text-align:center}
+#panel.min>*:not(.x){display:none}
+#panel.min{width:auto;padding:8px 36px 8px 12px}
+#panel.min::before{content:'테스트 옵션'}
+</style>
+</head>
+<body>
+
+<header id="gnb">
+  <div class="bar">
+    <img class="logo" src="img/logo.svg" alt="CiC" onclick="scrollTo({top:0,behavior:'smooth'})">
+    <nav class="menu" id="menu">
+      <span class="cap" id="cap"></span>
+      <a href="#s1">For Me</a><a href="#s2">AI Overview</a><a href="#s3">학습자료 전체보기</a><a href="#s4">기존 서비스 개선</a><a href="#s5">글로벌 확장</a>
+    </nav>
+    <div id="lang">
+      <button class="sel" id="langSel"><span id="langCur">한국어</span><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4.5 6.5 8 10l3.5-3.5" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul><li class=on>한국어</li>
+<li>English</li>
+<li>日本語</li>
+<li>简体中文</li>
+<li>繁體中文</li>
+<li>Tiếng Việt</li>
+<li>Español</li>
+<li>Français</li>
+<li>Deutsch</li>
+<li>Русский</li>
+<li>Bahasa Indonesia</li>
+<li>ภาษาไทย</li>
+<li>Português</li></ul>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec bleed" id="s0" style="height:700px;--bg:url(img/hero.webp)"><div class="stage">
+  <img class="plate" src="img/hero.webp" alt="">
+  <img src="img/hero_title.webp" alt="Beyond Learning, Grow with AI" style="position:absolute;left:727.4px;top:168px;width:465.8px">
+  <div class="t" style="left:564px;top:318.5px;width:794px;font-size:19px;line-height:26px;letter-spacing:-0.5px;font-weight:500;text-align:center;color:#585d72;">AI가 나를 이해하고, 필요한 학습을 먼저 찾아 제안합니다.</div>
+</div></section>
+
+<section class="sec white" id="s1" style="height:1552px"><div class="stage">
+  <img class="plate" src="img/forme.webp" alt="">
+  <div class="t" style="left:924.5px;top:216px;width:71px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#257cff;">AI 개인화 홈</div>
+<div class="t" style="left:788.5px;top:262px;width:343px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:748.5px;width:423px;color:#222222;">학습도 이제 나에게 맞춤!</div>
+<div class="t" style="left:743.5px;top:312px;width:315px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:703.5px;width:395px;color:#222222;">AI로 달라지는 학습 홈,</div>
+<div class="t" style="left:1063.5px;top:312px;width:113px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:1023.5px;width:193px;"><span class="g">For Me</span></div>
+<div class="t" style="left:360px;top:376px;width:1202px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:center;color:#585d72;">AI가 학습자 프로파일을 분석해, 나에게 맞춰 달라지는 학습 경험을 제공해요.</div>
+<div class="t" style="left:460px;top:488px;width:469px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;text-align:left;color:#222222;">단 1분 Survey로<br>나에게 꼭 맞는 학습 홈이 완성</div>
+<div class="t" style="left:460px;top:588px;width:469px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">나의 직군·직무와 관심사를 알려주세요.<br>AI가 나에게 필요한 학습을 추천해 맞춤 학습 홈을 완성해요.</div>
+<div class="t" style="left:470px;top:702px;width:83px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">1분이면 완료</div>
+<div class="t" style="left:583px;top:702px;width:94px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">직군·직무 선택</div>
+<div class="t" style="left:707px;top:702px;width:93px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">관심 분야 설정</div>
+<div class="t" style="left:470px;top:744px;width:108px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">언제든 다시 설정</div>
+<div class="t" style="left:993px;top:864px;width:509px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;text-align:left;color:#222222;">다양한 관점의 큐레이션</div>
+<div class="t" style="left:993px;top:928px;width:509px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">AI가 수강 이력·관심사·직무를 분석해<br>나에게 필요한 학습을 주제별로 추천해요.</div>
+<div class="t" style="left:1003px;top:1120px;width:90px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">검색이력 분석</div>
+<div class="t" style="left:1123px;top:1120px;width:90px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">학습이력 분석</div>
+<div class="t" style="left:1243px;top:1120px;width:108px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">관심사 맞춤 추천</div>
+<div class="t" style="left:1381px;top:1120px;width:108px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">커리어 스킬 기반</div>
+<div class="t" style="left:460px;top:1240px;width:469px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;text-align:left;color:#222222;">개인화 학습과 활동 지원</div>
+<div class="t" style="left:460px;top:1304px;width:469px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">자주 쓰는 메뉴와 캠퍼스를 바로가기로 구성해<br>나만의 학습 홈을 만들 수 있어요.</div>
+<div class="t" style="left:470px;top:1496px;width:93px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">자주 쓰는 메뉴</div>
+<div class="t" style="left:593px;top:1496px;width:104px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">즐겨찾는 캠퍼스</div>
+<div class="t" style="left:727px;top:1496px;width:108px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">내 마음대로 배치</div>
+</div></section>
+
+<section class="sec white" id="s2" style="height:991px"><div class="stage">
+  <img class="plate" src="img/aio.webp" alt="">
+  <div class="t" style="left:370px;top:126px;width:71px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#257cff;">AI 통합 검색</div>
+<div class="t" style="left:360px;top:172px;width:606px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:left;white-space:nowrap;color:#222222;">말하듯 물어보면, 답부터 학습까지 찾아줘요!</div>
+<div class="t" style="left:360px;top:222px;width:200px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:320px;width:280px;"><span class="g">AI Overview</span></div>
+<div class="t" style="left:1217px;top:218px;width:343px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:right;white-space:nowrap;left:1137px;width:423px;color:#585d72;">궁금한 내용을 자유롭게 질문하면,<br>AI가 답변부터 관련 학습 콘텐츠까지 한 번에 추천해요.</div>
+  <div id="aiTabs"><button class="atab on" data-k="0" style="left:360px"><span class="bar"><i></i></span><span class="lb">자연어 기반 AI 통합 검색</span></button>
+<button class="atab" data-k="1" style="left:767px"><span class="bar"><i></i></span><span class="lb">맞춤 답변과 학습을 함께 제안</span></button>
+<button class="atab" data-k="2" style="left:1173px"><span class="bar"><i></i></span><span class="lb">자연스럽게 이어가는<br>검색·연관 질문</span></button></div>
+  <div class="aicard" id="aiCard">
+    <div class="lay" data-d="0" style="left:465px;top:61px;width:702px;height:439px">
+      <img src="img/ai_screen.webp" style="left:0;top:0;width:680px" alt="">
+      <img src="img/ai_gra.webp" style="left:0;top:323.2px;width:702px" alt="">
+    </div>
+    <div class="lay" data-d="450" style="left:0;top:14px;width:461px;height:168px">
+      <div class="bd" style="left:38px;top:36px;width:383px;height:88px;border-radius:16px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)"></div>
+      <img src="img/ai_bubble.webp" style="left:0;top:0;width:461px" alt="">
+    </div>
+    <div class="lay" data-d="900" style="left:416.4px;top:234px;width:773.3px;height:256.2px">
+      <div class="bd" style="left:21.6px;top:18px;width:730px;height:213px;border-radius:16px;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)"></div>
+      <img src="img/ai_table.webp" style="left:0;top:0;width:773.3px" alt="">
+    </div>
+  </div>
+  <button class="morebtn lay" data-d="1300" id="moreBtn"><span>소개 영상 보기</span><i><svg width="17" height="17" viewBox="0 0 17 17"><path d="M4 8.5h9M9.5 4.5l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+</div></section>
+
+<section class="sec white" id="s3" style="height:906px"><div class="stage">
+  <img class="plate" src="img/learn.webp" alt="">
+  <div class="t" style="left:370px;top:66px;width:82px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#257cff;">탐색 기능 강화</div>
+<div class="t" style="left:360px;top:112px;width:550px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:left;white-space:nowrap;color:#222222;">찾고 싶은 학습을 더 쉽고 빠르게 찾아요!</div>
+<div class="t" style="left:360px;top:162px;width:256px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:320px;width:336px;"><span class="g">학습자료 전체보기</span></div>
+<div class="t" style="left:976px;top:158px;width:586px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:right;color:#585d72;">과정부터 콘텐츠까지 한곳에서 탐색하고,<br>원하는 조건으로 필요한 학습을 빠르게 찾아보세요.</div>
+  <div id="lnWrap"><div id="lnProg"><i></i></div><div id="lnList"><button class="ltab on" data-k="0"><b>모든 학습자료를 한곳에</b><span>과정·콘텐츠·글로벌 콘텐츠 통합 탐색</span></button>
+<button class="ltab" data-k="1"><b>원하는 조건으로 간편하게</b><span>다양한 필터를 조합해 필요한 학습 검색</span></button>
+<button class="ltab" data-k="2"><b>선택한 조건을 한눈에</b><span>적용한 필터 확인 · 해제 · 초기화</span></button>
+<button class="ltab" data-k="3"><b>클릭 없이 상세 정보까지</b><span>마우스를 올려 콘텐츠 주요 정보 미리 확인</span></button></div></div>
+  <div class="lay" id="lnCat" data-d="200" style="left:836px;top:366px;width:186px;height:239px">
+    <div class="bd" style="left:0;top:0;width:186px;height:239px;border-radius:18.5px;background:rgba(255,255,255,.48);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);box-shadow:0 3.7px 22px rgba(90,100,152,.25)"></div>
+    <img src="img/ln_card.webp" style="left:8px;top:8px;width:170px;border-radius:10px;box-shadow:0 2px 12px rgba(90,100,152,.12)" alt="">
+  </div>
+</div></section>
+
+<section class="sec" id="s4" style="height:786px;background:#f5f7ff"><div class="stage">
+  <img class="plate" src="img/conv.webp" alt="">
+  <div class="t" style="left:370px;top:66px;width:136px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#257cff;">더 편리해진 기존 서비스</div>
+<div class="t" style="left:360px;top:112px;width:383px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:left;white-space:nowrap;color:#222222;">소통하고, 배우고, 기록하고!</div>
+<div class="t" style="left:360px;top:162px;width:194px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:320px;width:274px;color:#222222;">일상의 학습이</div>
+<div class="t" style="left:559px;top:162px;width:204px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:519px;width:284px;"><span class="g">더 편리해져요.</span></div>
+<div class="t" style="left:976px;top:182px;width:586px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:right;color:#585d72;">Feed · Campus · My Learning의 새로워진 기능을 만나보세요.</div>
+  <div id="acc">
+    <div class="p on"><img class="iOff" src="img/acc_feed_off.webp" alt=""><img class="iOn" src="img/acc_feed_on.webp" alt=""></div>
+    <div class="p"><img class="iOff" src="img/acc_campus_off.webp" alt=""><img class="iOn" src="img/acc_campus_on.webp" alt=""></div>
+    <div class="p"><img class="iOff" src="img/acc_ml_off.webp" alt=""><img class="iOn" src="img/acc_ml_on.webp" alt=""></div>
+  </div>
+</div></section>
+
+<section class="sec white" id="s5" style="height:913px"><div class="stage">
+  <img class="plate" src="img/global.webp" alt="">
+  <div class="t" style="left:917px;top:66px;width:86px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#257cff;">13개 언어 지원</div>
+<div class="t" style="left:808px;top:112px;width:304px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:768px;width:384px;"><span class="g">국내를 넘어 글로벌</span><span style="color:#222222">로,</span></div>
+<div class="t" style="left:792.5px;top:162px;width:335px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:752.5px;width:415px;color:#222222;">배움의 범위가 넓어져요!</div>
+<div class="t" style="left:360px;top:226px;width:1202px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:center;color:#585d72;">다양한 언어 지원을 통해 더 많은 임직원이 편리하게 학습할 수 있어요.</div>
+<div class="t" style="left:960px;top:337px;width:505px;font-size:23px;line-height:30px;letter-spacing:-0.7px;font-weight:700;text-align:left;color:#222222;">지원 언어 확대</div>
+<div class="t" style="left:960px;top:385px;width:505px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">기존 4개 언어에서 13개 언어로 확대되어<br>나에게 익숙한 언어로 학습할 수 있어요.</div>
+<div class="t" style="left:1493px;top:343px;width:57px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">13개 언어</div>
+<div class="t" style="left:960px;top:490px;width:491px;font-size:23px;line-height:30px;letter-spacing:-0.7px;font-weight:700;text-align:left;color:#222222;">자막 · 실시간 번역 품질 향상</div>
+<div class="t" style="left:960px;top:538px;width:491px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">영상 자막과 실시간 번역 품질을 높여<br>글로벌 임직원 간 원활한 소통을 지원해요.</div>
+<div class="t" style="left:1479px;top:496px;width:71px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">번역 품질 ↑</div>
+<div class="t" style="left:436px;top:728px;width:547px;font-size:17px;line-height:20px;letter-spacing:0.17px;font-weight:600;text-align:left;opacity:0.7;color:#ffffff;">Start Your Learning with CiC</div>
+<div class="t" style="left:436px;top:758px;width:545px;font-size:33px;line-height:40px;letter-spacing:-0.33px;font-weight:700;text-align:left;white-space:nowrap;color:#ffffff;">새로운 CiC에서 나만의 배움을 시작하세요.</div>
+<div class="t" style="left:1344px;top:751px;width:90px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:600;text-align:left;white-space:nowrap;color:#222222;">학습 시작하기</div>
+  <div class="ctaHit" title="학습 시작하기"></div>
+</div></section>
+
+<section class="sec bleed" id="s6" style="height:334px;--bg:url(img/footer.webp)"><div class="stage">
+  <img class="plate" src="img/footer.webp" alt="">
+  <div class="t" style="left:360px;top:60px;width:1202px;font-size:23px;line-height:30px;letter-spacing:-0.7px;font-weight:700;text-align:center;color:#222222;">모바일 APP에서<br>더 자주 편리하게 CiC를 만나보세요</div>
+<div class="t" style="left:482px;top:300px;width:47px;font-size:13px;line-height:18px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#585d72;">고객 센터</div>
+<div class="t" style="left:533px;top:300px;width:91px;font-size:13px;line-height:18px;letter-spacing:-0.4px;font-weight:500;text-align:right;white-space:nowrap;left:453px;width:171px;color:#585d72;">+82-1833-2661</div>
+<div class="t" style="left:649px;top:300px;width:208px;font-size:13px;line-height:18px;letter-spacing:-0.4px;font-weight:500;text-align:right;white-space:nowrap;left:569px;width:288px;color:#222222;">운영 시간 : 09:18~18:00 (12:00~13:00)</div>
+<div class="t" style="left:905px;top:300px;width:44px;font-size:13px;line-height:18px;letter-spacing:-0.4px;font-weight:500;text-align:right;white-space:nowrap;left:825px;width:124px;color:#585d72;">이용약관</div>
+<div class="t" style="left:974px;top:300px;width:90px;font-size:13px;line-height:18px;letter-spacing:-0.4px;font-weight:700;text-align:right;white-space:nowrap;left:894px;width:170px;color:#222222;">개인정보 처리방침</div>
+<div class="t" style="left:1084px;top:300px;width:232px;font-size:13px;line-height:18px;letter-spacing:-0.4px;font-weight:300;text-align:right;white-space:nowrap;left:1004px;width:312px;color:#222222;">ⓒ Multicampus Co., Ltd. All rights reserved.</div>
+</div></section>
+</main>
+
+<div id="panel">
+  <button class="x" onclick="panel.classList.toggle('min')">–</button>
+  <b>GNB 스크롤 상태</b>
+  <div class="row"><button id="mA" class="on" onclick="setMode('A')">A 메뉴만 캡슐</button><button id="mB" onclick="setMode('B')">B 전체 바</button></div>
+  <b>탭·아코디언 자동 넘김 (6초)</b>
+  <div class="row"><button id="aOn" class="on" onclick="setAuto(true)">켜기</button><button id="aOff" onclick="setAuto(false)">끄기</button></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+/* ---------- GNB ---------- */
+const gnb=$('#gnb'), cap=$('#cap'), links=$$('#menu a'), secs=['#s1','#s2','#s3','#s4','#s5'].map(s=>$(s));
+let active=0;
+function placeCap(){const a=links[active];cap.style.left=a.offsetLeft+'px';cap.style.width=a.offsetWidth+'px';}
+function setActive(i){if(i===active)return;active=i;links.forEach((l,j)=>l.classList.toggle('on',j===i));placeCap();}
+links[0].classList.add('on');
+links.forEach((l,i)=>l.addEventListener('click',e=>{e.preventDefault();scrollTo({top:secs[i].getBoundingClientRect().top+scrollY,behavior:'smooth'});}));
+function onScroll(){
+  gnb.classList.toggle('scrolled',scrollY>40);
+  let idx=0; secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=200)idx=i;}); setActive(idx);
+  const under=document.elementsFromPoint(innerWidth/2,40).find(el=>el.classList&&el.classList.contains('sec'));
+  gnb.classList.toggle('onwhite',!!(under&&under.classList.contains('white')));
+}
+addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',placeCap);
+document.fonts.ready.then(()=>{placeCap();onScroll();});
+window.setMode=m=>{gnb.classList.toggle('modeB',m==='B');mA.classList.toggle('on',m==='A');mB.classList.toggle('on',m==='B');setTimeout(placeCap,30);};
+const panel=$('#panel');
+/* language */
+const lang=$('#lang');
+$('#langSel').addEventListener('click',e=>{e.stopPropagation();lang.classList.toggle('open');});
+$$('#lang li').forEach(li=>li.addEventListener('click',()=>{$$('#lang li').forEach(x=>x.classList.remove('on'));li.classList.add('on');$('#langCur').textContent=li.textContent;lang.classList.remove('open');}));
+document.addEventListener('click',()=>lang.classList.remove('open'));
+
+/* ---------- reveal sequence ---------- */
+function reveal(layers){ layers.forEach(l=>{ l.style.transitionDelay=(+l.dataset.d||0)+'ms'; l.classList.add('in'); }); }
+function hide(layers){ layers.forEach(l=>{ l.style.transitionDelay='0ms'; l.classList.remove('in'); }); }
+function replay(layers){ hide(layers); setTimeout(()=>reveal(layers),260); }
+
+/* ---------- auto-advance controller ---------- */
+let auto=true; const ctrls=[]; const DUR=6000;
+function controller({root,count,show,progress}){
+  let cur=0,t0=performance.now(),paused=false,visible=false;
+  root.addEventListener('mouseenter',()=>paused=true);
+  root.addEventListener('mouseleave',()=>{paused=false;t0=performance.now()-(c.p||0)*DUR;});
+  const c={p:0,
+    go(k){cur=k;t0=performance.now();c.p=0;show(k);},
+    get cur(){return cur},
+    setVisible(v){visible=v;if(v)t0=performance.now()-(c.p||0)*DUR;},
+    tick(now){ if(!auto||!visible||paused) { if(!auto){c.p=0;progress&&progress(cur,0);} return; }
+      c.p=Math.min(1,(now-t0)/DUR); progress&&progress(cur,c.p); if(c.p>=1) c.go((cur+1)%count); },
+    reset(){t0=performance.now();c.p=0;}};
+  ctrls.push(c); return c;
+}
+function watch(el,fn,th=.35){new IntersectionObserver(es=>fn(es[0].isIntersecting),{threshold:th}).observe(el);}
+
+/* AI overview */
+(()=>{const tabs=$$('.atab'), layers=$$('#aiCard .lay').concat([$('#moreBtn')]); let shown=false;
+  const c=controller({root:$('#s2 .stage'),count:3,
+    show:k=>{tabs.forEach((t,j)=>{t.classList.toggle('on',j===k);t.querySelector('i').style.width='0';}); replay(layers);},
+    progress:(k,p)=>{tabs[k].querySelector('i').style.width=(p*100)+'%';}});
+  tabs.forEach((t,k)=>t.addEventListener('click',()=>{ if(k!==c.cur) c.go(k); else c.reset(); }));
+  watch($('#aiCard'),v=>{c.setVisible(v); if(v&&!shown){shown=true;reveal(layers);}},.3);
+})();
+
+/* Learning */
+(()=>{const tabs=$$('.ltab'), prog=$('#lnProg'), fill=prog.querySelector('i'), layers=[$('#lnCat')]; let shown=false;
+  const c=controller({root:$('#lnWrap'),count:4,
+    show:k=>{tabs.forEach((t,j)=>t.classList.toggle('on',j===k)); prog.style.top=(36+96*k)+'px'; fill.style.height='0'; replay(layers);},
+    progress:(k,p)=>{fill.style.height=(p*84)+'px';}});
+  tabs.forEach((t,k)=>t.addEventListener('click',()=>{ if(k!==c.cur) c.go(k); }));
+  watch($('#lnWrap'),v=>{c.setVisible(v); if(v&&!shown){shown=true;reveal(layers);}},.3);
+})();
+
+/* Accordion */
+(()=>{const ps=$$('#acc .p');
+  const c=controller({root:$('#acc'),count:3,show:k=>ps.forEach((p,j)=>p.classList.toggle('on',j===k))});
+  ps.forEach((p,k)=>p.addEventListener('click',()=>{ if(k!==c.cur) c.go(k); }));
+  watch($('#acc'),v=>c.setVisible(v),.35);
+})();
+
+window.setAuto=v=>{auto=v;aOn.classList.toggle('on',v);aOff.classList.toggle('on',!v);ctrls.forEach(c=>c.reset());};
+(function loop(now){ctrls.forEach(c=>c.tick(now));requestAnimationFrame(loop);})(performance.now());
+</script>
+</body>
+</html>
