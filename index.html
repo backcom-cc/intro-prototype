@@ -295,10 +295,10 @@ function replay(layers){ hide(layers); setTimeout(()=>reveal(layers),260); }
 
 /* ---------- auto-advance controller ---------- */
 let auto=true; const ctrls=[]; const DUR=6000;
-function controller({root,count,show,progress}){
+function controller({root,count,show,progress,hoverPause=true}){
   let cur=0,t0=performance.now(),paused=false,visible=false;
-  root.addEventListener('mouseenter',()=>paused=true);
-  root.addEventListener('mouseleave',()=>{paused=false;t0=performance.now()-(c.p||0)*DUR;});
+  if(hoverPause){root.addEventListener('mouseenter',()=>paused=true);
+  root.addEventListener('mouseleave',()=>{paused=false;t0=performance.now()-(c.p||0)*DUR;});}
   const c={p:0,
     go(k){cur=k;t0=performance.now();c.p=0;show(k);},
     get cur(){return cur},
@@ -312,7 +312,7 @@ function watch(el,fn,th=.35){new IntersectionObserver(es=>fn(es[0].isIntersectin
 
 /* AI overview */
 (()=>{const tabs=$$('.atab'), layers=$$('#aiCard .lay').concat([$('#moreBtn')]); let shown=false;
-  const c=controller({root:$('#s2 .stage'),count:3,
+  const c=controller({root:$('#s2 .stage'),count:3,hoverPause:false,
     show:k=>{tabs.forEach((t,j)=>{t.classList.toggle('on',j===k);t.querySelector('i').style.width='0';}); replay(layers);},
     progress:(k,p)=>{tabs[k].querySelector('i').style.width=(p*100)+'%';}});
   tabs.forEach((t,k)=>t.addEventListener('click',()=>{ if(k!==c.cur) c.go(k); else c.reset(); }));
