@@ -50,7 +50,8 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 #lang .sel{width:114px;height:42px;border:1px solid transparent;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;
   font-weight:500;font-size:15px;letter-spacing:-.4px;transition:border-color .2s,background .2s}
 #lang .sel svg{transition:transform .25s}
-#lang:hover .sel,#lang.open .sel{border-color:#898d9c}
+#lang:hover .sel{background:rgba(237,239,242,.5)}
+#lang.open .sel{border-color:#898d9c;background:transparent}
 #lang.open .sel svg{transform:rotate(180deg)}
 #lang ul{position:absolute;right:0;top:50px;width:180px;max-height:360px;overflow:auto;list-style:none;background:#fff;border-radius:12px;padding:6px;
   box-shadow:0 12px 32px rgba(40,50,90,.16);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .2s,transform .2s}
