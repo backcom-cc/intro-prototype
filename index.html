@@ -92,7 +92,26 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 #lnRail{position:absolute;left:0;top:0;width:1px;height:580px;background:linear-gradient(180deg,rgba(229,229,230,0) 0%,#e5e5e6 20%,#e5e5e6 80%,rgba(229,229,230,0) 100%)}
 #lnProg{position:absolute;left:0;top:36px;width:3px;height:84px;background:#222;transition:top .45s cubic-bezier(.3,.7,.2,1)}
 
-/* ---------- accordion ---------- */
+/* ---------- vertical accordion ---------- */
+#acc2{width:1200px;margin:0 auto 60px;border-top:1px solid #d6dbe2}
+#acc2 .ai{border-bottom:1px solid #d6dbe2;display:flex;justify-content:space-between;align-items:flex-start}
+#acc2 .aside{width:560px;padding:20px 0;cursor:pointer;align-self:flex-start}
+#acc2 .ai.on .aside{position:sticky;top:100px;cursor:default}
+#acc2 .atl{font-size:25px;line-height:32px;letter-spacing:-.7px;font-weight:700;color:#898d9c;transition:color .2s}
+#acc2 .ads{font-size:17px;line-height:24px;letter-spacing:-.5px;font-weight:500;color:#585d72;margin-top:7px;max-height:0;opacity:0;overflow:hidden;transition:max-height .4s,opacity .3s,margin .4s}
+#acc2 .ai:not(.on) .ads{margin-top:0}
+#acc2 .ai.on .ads{max-height:30px;opacity:1}
+#acc2 .aright{width:600px;display:flex;flex-direction:column;align-items:flex-end}
+#acc2 .aar{border:0;background:none;width:28px;height:28px;padding:0;margin-top:20px;color:#585d72;cursor:pointer;transform:rotate(180deg);transition:transform .35s,color .2s}
+#acc2 .ai:not(.on):hover .atl,#acc2 .ai:not(.on):hover .aar{color:#222}
+#acc2 .ai.on .atl{color:#222}
+#acc2 .ai.on .aar{transform:none;color:#222;cursor:default}
+#acc2 .ab{width:600px;height:0;overflow:hidden;transition:height .55s cubic-bezier(.3,.7,.2,1)}
+#acc2 .acol{padding:55px 0 30px}
+#acc2 .ahl{font-size:21px;line-height:28px;letter-spacing:-.6px;font-weight:600;color:#222;margin-bottom:18px}
+#acc2 .aimg{width:600px;height:436px;border-radius:24px;background:linear-gradient(180deg,#aecbff,#e0e2ff)}
+#acc2 .aimg+.aimg{margin-top:24px}
+/* ---------- accordion (old) ---------- */
 #acc{position:absolute;left:360px;top:266px;width:1200px;height:460px;display:flex;gap:16px}
 #acc .p{position:relative;height:460px;width:200px;border-radius:16px;overflow:hidden;cursor:pointer;flex:none;transition:width .55s cubic-bezier(.3,.7,.2,1)}
 #acc .p.on{width:768px;cursor:default}
@@ -222,19 +241,35 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
   </div>
 </div></section>
 
-<section class="sec" id="s4" style="height:786px;background:#f5f7ff"><div class="stage">
-  <img class="plate" src="img/conv.webp" alt="">
+<section class="sec" id="s4" style="background:#f5f7ff;overflow:visible"><div class="stage" style="height:266px">
+  <img class="plate" src="img/conv_head.webp" alt="">
   <div class="t" style="left:370px;top:66px;width:136px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#257cff;">더 편리해진 기존 서비스</div>
 <div class="t" style="left:360px;top:112px;width:383px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:left;white-space:nowrap;color:#222222;">소통하고, 배우고, 기록하고!</div>
 <div class="t" style="left:360px;top:162px;width:194px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:320px;width:274px;color:#222222;">일상의 학습이</div>
 <div class="t" style="left:559px;top:162px;width:204px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:519px;width:284px;"><span class="g">더 편리해져요.</span></div>
 <div class="t" style="left:976px;top:182px;width:586px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:right;color:#585d72;">Feed · Campus · My Learning의 새로워진 기능을 만나보세요.</div>
-  <div id="acc">
-    <div class="p on"><img class="iOff" src="img/acc_feed_off.webp" alt=""><img class="iOn" src="img/acc_feed_on.webp" alt=""></div>
-    <div class="p"><img class="iOff" src="img/acc_campus_off.webp?v=2" alt=""><img class="iOn" src="img/acc_campus_on.webp?v=2" alt=""></div>
-    <div class="p"><img class="iOff" src="img/acc_ml_off.webp" alt=""><img class="iOn" src="img/acc_ml_on.webp" alt=""></div>
+</div>
+<div id="acc2">
+  <div class="ai on">
+    <div class="aside"><div class="atl">Feed</div><div class="ads">언제 어디서든 동료들과 자유롭게 소통해 보세요!</div></div>
+    <div class="aright"><button class="aar" aria-label="Feed 펼치기"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M7 17.5 14 10.5l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ab"><div class="acol"><div class="ahl">생각과 정보를 더욱 자유롭게 표현해요!</div><div class="aimg"></div><div class="aimg"></div></div></div>
+    </div>
   </div>
-</div></section>
+  <div class="ai">
+    <div class="aside"><div class="atl">Campus</div><div class="ads">함께 나누며 성장하는 즐거움을 경험해 보세요!</div></div>
+    <div class="aright"><button class="aar" aria-label="Campus 펼치기"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M7 17.5 14 10.5l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ab"><div class="acol"><div class="ahl">생각과 정보를 더욱 자유롭게 표현해요!</div><div class="aimg"></div><div class="aimg"></div></div></div>
+    </div>
+  </div>
+  <div class="ai">
+    <div class="aside"><div class="atl">My Learning</div><div class="ads">나의 모든 학습 현황을 한눈에 확인해 보세요!</div></div>
+    <div class="aright"><button class="aar" aria-label="My Learning 펼치기"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M7 17.5 14 10.5l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ab"><div class="acol"><div class="ahl">생각과 정보를 더욱 자유롭게 표현해요!</div><div class="aimg"></div><div class="aimg"></div></div></div>
+    </div>
+  </div>
+</div>
+</section>
 
 <section class="sec white" id="s5" style="height:913px"><div class="stage">
   <div class="vid" style="left:360px;top:310px;width:540px;height:303px;z-index:2"><video src="media/cic40-global.mp4" autoplay muted loop playsinline preload="auto"></video></div>
@@ -340,11 +375,15 @@ function watch(el,fn,th=.35){new IntersectionObserver(es=>fn(es[0].isIntersectin
 })();
 
 /* Accordion */
-(()=>{const ps=$$('#acc .p');
-  const c=controller({root:$('#acc'),count:3,show:k=>ps.forEach((p,j)=>p.classList.toggle('on',j===k))});
-  ps.forEach((p,k)=>p.addEventListener('click',()=>{ if(k!==c.cur) c.go(k); }));
-  watch($('#acc'),v=>c.setVisible(v),.35);
-  {const m=$('#fmModal');watch(m,v=>{if(v)reveal([m]);else hide([m]);},.5);}
+(()=>{const items=$$('#acc2 .ai');
+  const open=(it)=>{const b=it.querySelector('.ab');b.style.height=b.scrollHeight+'px';setTimeout(()=>{if(it.classList.contains('on'))b.style.height='auto';},560);};
+  const close=(it)=>{const b=it.querySelector('.ab');b.style.height=b.scrollHeight+'px';b.offsetHeight;b.style.height='0px';};
+  items.forEach(it=>{if(it.classList.contains('on'))it.querySelector('.ab').style.height='auto';
+    const go=()=>{if(it.classList.contains('on'))return;
+      items.forEach(o=>{if(o.classList.contains('on')){o.classList.remove('on');close(o);}});
+      it.classList.add('on');open(it);
+      setTimeout(()=>{const r=it.getBoundingClientRect();if(r.top<80||r.top>innerHeight*.6)window.scrollTo({top:r.top+scrollY-100,behavior:'smooth'});},600);};
+    it.querySelector('.aside').addEventListener('click',go);it.querySelector('.aar').addEventListener('click',go);});
 })();
 
 window.setAuto=v=>{auto=v;aOn.classList.toggle('on',v);aOff.classList.toggle('on',!v);ctrls.forEach(c=>c.reset());};
