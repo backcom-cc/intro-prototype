@@ -331,8 +331,9 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
   <button class="x" onclick="panel.classList.toggle('min')">–</button>
   <b>GNB 스크롤 상태</b>
   <div class="row"><button id="mA" class="on" onclick="setMode('A')">A 메뉴만 캡슐</button><button id="mB" onclick="setMode('B')">B 전체 바</button></div>
-  <b>기존 서비스 아코디언</b>
-  <div class="row"><button id="accV" class="on" onclick="setAcc('V')">세로</button><button id="accH" onclick="setAcc('H')">가로</button></div>
+  <!-- 가로 아코디언 토글 (보관용, 숨김) -->
+  <div style="display:none"><b>기존 서비스 아코디언</b>
+  <div class="row"><button id="accV" class="on" onclick="setAcc('V')">세로</button><button id="accH" onclick="setAcc('H')">가로</button></div></div>
   <b>탭·아코디언 자동 넘김 (6초)</b>
   <div class="row"><button id="aOn" class="on" onclick="setAuto(true)">켜기</button><button id="aOff" onclick="setAuto(false)">끄기</button></div>
 </div>
