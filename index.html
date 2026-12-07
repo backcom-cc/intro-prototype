@@ -47,18 +47,17 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 #gnb.modeB.scrolled .menu{top:2px;background:rgba(255,255,255,.46);border-color:rgba(255,255,255,.4);box-shadow:none;backdrop-filter:none}
 /* language */
 #lang{margin-left:auto;position:relative}
-#lang .sel{width:114px;height:42px;border:1px solid transparent;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;
-  font-weight:500;font-size:15px;letter-spacing:-.4px;transition:border-color .2s,background .2s}
-#lang .sel svg{transition:transform .25s}
+#lang .sel{position:relative;z-index:2;width:114px;height:42px;border:0;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;
+  font-weight:500;font-size:15px;line-height:18px;letter-spacing:-.4px;color:#222;background:transparent;cursor:pointer;transition:background .2s,border-radius .2s}
+#lang .sel svg{flex:none}
 #lang:hover .sel{background:rgba(237,239,242,.5)}
-#lang.open .sel{border-color:#898d9c;background:transparent}
-#lang.open .sel svg{transform:rotate(180deg)}
-#lang ul{position:absolute;right:0;top:50px;width:180px;max-height:360px;overflow:auto;list-style:none;background:#fff;border-radius:12px;padding:6px;
-  box-shadow:0 12px 32px rgba(40,50,90,.16);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .2s,transform .2s}
+#lang.open .sel{background:#fff;border-radius:10px 10px 0 0}
+#lang ul{position:absolute;right:0;top:42px;width:114px;list-style:none;margin:0;background:#fff;border-radius:0 0 10px 10px;padding:0 0 8px;
+  box-shadow:0 4px 8px rgba(34,34,34,.16);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .2s,transform .2s}
 #lang.open ul{opacity:1;transform:none;pointer-events:auto}
-#lang li{padding:9px 12px;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer;color:#2e2f33}
-#lang li:hover{background:#f2f4f7}
-#lang li.on{color:#257cff;font-weight:600}
+#lang li{padding:10px 14px;font-size:15px;line-height:18px;letter-spacing:-.4px;font-weight:500;cursor:pointer;color:#222}
+#lang li:hover{background:rgba(88,93,114,.1)}
+#lang li.on{display:none}
 
 /* ---------- reveal layers ---------- */
 .lay{position:absolute;opacity:0;transform:translateY(16px);transition:opacity .2s ease,transform .2s ease}
@@ -166,19 +165,7 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
     </nav>
     <div id="lang">
       <button class="sel" id="langSel"><span id="langCur">한국어</span><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4.5 6.5 8 10l3.5-3.5" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <ul><li class=on>한국어</li>
-<li>English</li>
-<li>日本語</li>
-<li>简体中文</li>
-<li>繁體中文</li>
-<li>Tiếng Việt</li>
-<li>Español</li>
-<li>Français</li>
-<li>Deutsch</li>
-<li>Русский</li>
-<li>Bahasa Indonesia</li>
-<li>ภาษาไทย</li>
-<li>Português</li></ul>
+      <ul><li class=on>한국어</li><li>English</li><li>日本語</li><li>简体中文</li><li>Español</li><li>Русский</li><li>Tiếng Việt</li><li>Deutsch</li><li>Français</li><li>Italiano</li><li>Português</li><li>Bahasa Indonesia</li><li>ภาษาไทย</li></ul>
     </div>
   </div>
 </header>
