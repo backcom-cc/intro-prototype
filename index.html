@@ -19,6 +19,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .g{background:linear-gradient(90deg,#8abeff -14.3%,#579cff 32%,#aa99ff 94.3%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* ---------- GNB ---------- */
+main{position:relative}
+.vid{position:absolute;border-radius:20px;overflow:hidden;background:#e9eefb}
+.vid video{display:block;width:100%;height:100%;object-fit:cover}
+#heroVid{left:50%;margin-left:-360px;top:408px;width:720px;height:405px;z-index:3;box-shadow:0 20px 60px rgba(87,120,200,.18)}
 #gnb{position:fixed;left:0;right:0;top:0;height:76px;z-index:50;pointer-events:none}
 #gnb .bar{position:relative;max-width:1920px;margin:0 auto;height:76px;display:flex;align-items:center;padding:0 40px;pointer-events:auto;
   border-radius:100px;transition:max-width .45s cubic-bezier(.2,.7,.2,1),height .45s,margin .45s,background .35s,box-shadow .35s,padding .45s}
@@ -137,6 +141,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 </header>
 
 <main>
+<div class="vid" id="heroVid"><video src="media/cic40-forme-52s.mp4" autoplay muted loop playsinline preload="auto"></video></div>
 <section class="sec bleed" id="s0" style="height:700px;--bg:url(img/hero.webp)"><div class="stage">
   <img class="plate" src="img/hero.webp" alt="">
   <img src="img/hero_title.webp" alt="Beyond Learning, Grow with AI" style="position:absolute;left:727.4px;top:168px;width:465.8px">
@@ -226,6 +231,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 </div></section>
 
 <section class="sec white" id="s5" style="height:913px"><div class="stage">
+  <div class="vid" style="left:360px;top:310px;width:540px;height:303px;z-index:2"><video src="media/cic40-global.mp4" autoplay muted loop playsinline preload="auto"></video></div>
   <img class="plate" src="img/global.webp" alt="">
   <div class="t" style="left:917px;top:66px;width:86px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#257cff;">13개 언어 지원</div>
 <div class="t" style="left:808px;top:112px;width:304px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:768px;width:384px;"><span class="g">국내를 넘어 글로벌</span><span style="color:#222222">로,</span></div>
