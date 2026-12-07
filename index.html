@@ -23,6 +23,7 @@ main{position:relative}
 .vid{position:absolute;border-radius:20px;overflow:hidden;background:#e9eefb}
 .vid video{display:block;width:100%;height:100%;object-fit:cover}
 #heroVid{left:50%;margin-left:-360px;top:408px;width:720px;height:405px;z-index:3;box-shadow:0 20px 60px rgba(87,120,200,.18)}
+#heroBg{position:absolute;left:50%;top:0;width:2560px;height:611px;margin-left:-1280px;background:url(img/hero2560.webp) 0 0/2560px 611px no-repeat}
 #gnb{position:fixed;left:0;right:0;top:0;height:76px;z-index:50;pointer-events:none}
 #gnb .bar{position:relative;max-width:1920px;margin:0 auto;height:76px;display:flex;align-items:center;padding:0 40px;pointer-events:auto;
   border-radius:100px;transition:max-width .45s cubic-bezier(.2,.7,.2,1),height .45s,margin .45s,background .35s,box-shadow .35s,padding .45s}
@@ -142,9 +143,9 @@ main{position:relative}
 
 <main>
 <div class="vid" id="heroVid"><video src="media/cic40-forme-52s.mp4" autoplay muted loop playsinline preload="auto"></video></div>
-<section class="sec bleed" id="s0" style="height:611px;--bg:url(img/hero.webp?v=2)"><div class="stage">
-  <img class="plate" src="img/hero.webp?v=2" alt="">
-  <div class="t" style="left:564px;top:305px;width:794px;font-size:19px;line-height:26px;letter-spacing:-0.5px;font-weight:500;text-align:center;color:#585d72;">AI가 나를 이해하고, 필요한 학습을 먼저 찾아 제안합니다.</div>
+<section class="sec bleed" id="s0" style="height:611px;--bg:url(img/hero2560.webp)"><div id="heroBg"></div><div class="stage">
+  <img src="img/hero_title.webp?v=3" alt="Beyond Learning, Grow with AI" style="position:absolute;left:564px;top:138px;width:792px">
+  <div class="t" style="left:564px;top:304px;width:794px;font-size:19px;line-height:26px;letter-spacing:-0.5px;font-weight:500;text-align:center;color:#585d72;">AI가 나를 이해하고, 필요한 학습을 먼저 찾아 제안합니다.</div>
 </div></section>
 
 <section class="sec white" id="s1" style="height:1614px"><div class="stage">
