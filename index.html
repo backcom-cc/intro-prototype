@@ -95,7 +95,8 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 /* ---------- vertical accordion ---------- */
 #acc2{width:1200px;margin:0 auto 60px;border-top:1px solid #d6dbe2}
 #acc2 .ai{border-bottom:1px solid #d6dbe2;display:flex;justify-content:space-between;align-items:flex-start}
-#acc2 .aside{width:560px;padding:20px 0;cursor:pointer;align-self:flex-start}
+#acc2 .aleft{width:560px;align-self:flex-start}
+#acc2 .aside{padding:20px 0;cursor:pointer}
 #acc2 .ai.on .aside{position:sticky;top:100px;cursor:default}
 #acc2 .atl{font-size:25px;line-height:32px;letter-spacing:-.7px;font-weight:700;color:#898d9c;transition:color .2s}
 #acc2 .ads{font-size:17px;line-height:24px;letter-spacing:-.5px;font-weight:500;color:#585d72;margin-top:7px;max-height:0;opacity:0;overflow:hidden;transition:max-height .4s,opacity .3s,margin .4s}
@@ -258,19 +259,19 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 </div>
 <div id="acc2">
   <div class="ai on">
-    <div class="aside"><div class="atl">Feed</div><div class="ads">언제 어디서든 동료들과 자유롭게 소통해 보세요!</div></div>
+    <div class="aleft"><div class="aside"><div class="atl">Feed</div><div class="ads">언제 어디서든 동료들과 자유롭게 소통해 보세요!</div></div></div>
     <div class="aright"><button class="aar" aria-label="Feed 펼치기"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M7 17.5 14 10.5l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="ab"><div class="acol"><div class="ahl">생각과 정보를 더욱 자유롭게 표현해요!</div><div class="aimg"></div><div class="aimg"></div></div></div>
     </div>
   </div>
   <div class="ai">
-    <div class="aside"><div class="atl">Campus</div><div class="ads">함께 나누며 성장하는 즐거움을 경험해 보세요!</div></div>
+    <div class="aleft"><div class="aside"><div class="atl">Campus</div><div class="ads">함께 나누며 성장하는 즐거움을 경험해 보세요!</div></div></div>
     <div class="aright"><button class="aar" aria-label="Campus 펼치기"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M7 17.5 14 10.5l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="ab"><div class="acol"><div class="ahl">생각과 정보를 더욱 자유롭게 표현해요!</div><div class="aimg"></div><div class="aimg"></div></div></div>
     </div>
   </div>
   <div class="ai">
-    <div class="aside"><div class="atl">My Learning</div><div class="ads">나의 모든 학습 현황을 한눈에 확인해 보세요!</div></div>
+    <div class="aleft"><div class="aside"><div class="atl">My Learning</div><div class="ads">나의 모든 학습 현황을 한눈에 확인해 보세요!</div></div></div>
     <div class="aright"><button class="aar" aria-label="My Learning 펼치기"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M7 17.5 14 10.5l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="ab"><div class="acol"><div class="ahl">생각과 정보를 더욱 자유롭게 표현해요!</div><div class="aimg"></div><div class="aimg"></div></div></div>
     </div>
@@ -393,14 +394,21 @@ function watch(el,fn,th=.35){new IntersectionObserver(es=>fn(es[0].isIntersectin
 function setAcc(m){$('#accWrapH').style.display=m==='H'?'block':'none';$('#acc2').style.display=m==='V'?'block':'none';
   $('#accV').classList.toggle('on',m==='V');$('#accH').classList.toggle('on',m==='H');}
 (()=>{const items=$$('#acc2 .ai');
-  const open=(it)=>{const b=it.querySelector('.ab');b.style.height=b.scrollHeight+'px';setTimeout(()=>{if(it.classList.contains('on'))b.style.height='auto';},560);};
-  const close=(it)=>{const b=it.querySelector('.ab');b.style.height=b.scrollHeight+'px';b.offsetHeight;b.style.height='0px';};
+  const open=(it)=>{const b=it.querySelector('.ab');b.style.height=b.scrollHeight+'px';setTimeout(()=>{if(it.classList.contains('on'))b.style.height='auto';fit();},560);};
+  const close=(it)=>{it.querySelector('.aleft').style.height='';const b=it.querySelector('.ab');b.style.height=b.scrollHeight+'px';b.offsetHeight;b.style.height='0px';};
+  const fit=()=>items.forEach(it=>{const L=it.querySelector('.aleft');
+    if(!it.classList.contains('on')){L.style.height='';return;}
+    const imgs=it.querySelectorAll('.aimg'),last=imgs[imgs.length-1];
+    const Y=last.getBoundingClientRect().top-it.getBoundingClientRect().top;
+    L.style.height=(Y-20+it.querySelector('.aside').offsetHeight)+'px';});
+  addEventListener('resize',fit);
   items.forEach(it=>{if(it.classList.contains('on'))it.querySelector('.ab').style.height='auto';
     const go=()=>{if(it.classList.contains('on'))return;
       items.forEach(o=>{if(o.classList.contains('on')){o.classList.remove('on');close(o);}});
       it.classList.add('on');open(it);
       setTimeout(()=>{const r=it.getBoundingClientRect();if(r.top<80||r.top>innerHeight*.6)window.scrollTo({top:r.top+scrollY-100,behavior:'smooth'});},600);};
     it.querySelector('.aside').addEventListener('click',go);it.querySelector('.aar').addEventListener('click',go);});
+  setTimeout(fit,50);addEventListener('load',fit);
 })();
 
 window.setAuto=v=>{auto=v;aOn.classList.toggle('on',v);aOff.classList.toggle('on',!v);ctrls.forEach(c=>c.reset());};
