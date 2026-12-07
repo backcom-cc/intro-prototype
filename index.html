@@ -99,7 +99,7 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 #acc2 .aside{padding:20px 0;cursor:pointer}
 #acc2 .ai.on .aside{position:sticky;top:100px;cursor:default}
 #acc2 .atl{font-size:25px;line-height:32px;letter-spacing:-.7px;font-weight:700;color:#898d9c;transition:color .2s}
-#acc2 .ads{font-size:17px;line-height:24px;letter-spacing:-.5px;font-weight:500;color:#585d72;margin-top:7px;max-height:0;opacity:0;overflow:hidden;transition:max-height .4s,opacity .3s,margin .4s}
+#acc2 .ads{font-size:17px;line-height:24px;letter-spacing:-.5px;font-weight:500;color:#585d72;margin-top:7px;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s cubic-bezier(.45,0,.2,1),opacity .5s ease,margin .6s cubic-bezier(.45,0,.2,1)}
 #acc2 .ai:not(.on) .ads{margin-top:0}
 #acc2 .ai.on .ads{max-height:30px;opacity:1}
 #acc2 .aright{width:600px;display:flex;flex-direction:column;align-items:flex-end}
@@ -107,7 +107,9 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 #acc2 .ai:not(.on):hover .atl,#acc2 .ai:not(.on):hover .aar{color:#222}
 #acc2 .ai.on .atl{color:#222}
 #acc2 .ai.on .aar{transform:none;color:#222;cursor:default}
-#acc2 .ab{width:600px;height:0;overflow:hidden;transition:height .55s cubic-bezier(.3,.7,.2,1)}
+#acc2 .ab{width:600px;height:0;overflow:hidden;transition:height .9s cubic-bezier(.45,0,.2,1)}
+#acc2 .acol{opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease}
+#acc2 .ai.on .acol{opacity:1;transform:none;transition:opacity .7s ease .25s,transform .9s cubic-bezier(.2,.7,.2,1) .2s}
 #acc2 .acol{padding:55px 0 30px}
 #acc2 .ahl{font-size:21px;line-height:28px;letter-spacing:-.6px;font-weight:600;color:#222;margin-bottom:18px}
 #acc2 .aimg{width:600px;height:436px;border-radius:24px;background:linear-gradient(180deg,#aecbff,#e0e2ff)}
@@ -394,7 +396,7 @@ function watch(el,fn,th=.35){new IntersectionObserver(es=>fn(es[0].isIntersectin
 function setAcc(m){$('#accWrapH').style.display=m==='H'?'block':'none';$('#acc2').style.display=m==='V'?'block':'none';
   $('#accV').classList.toggle('on',m==='V');$('#accH').classList.toggle('on',m==='H');}
 (()=>{const items=$$('#acc2 .ai');
-  const open=(it)=>{const b=it.querySelector('.ab');b.style.height=b.scrollHeight+'px';setTimeout(()=>{if(it.classList.contains('on'))b.style.height='auto';fit();},560);};
+  const open=(it)=>{const b=it.querySelector('.ab');b.style.height=b.scrollHeight+'px';setTimeout(()=>{if(it.classList.contains('on'))b.style.height='auto';fit();},920);};
   const close=(it)=>{it.querySelector('.aleft').style.height='';const b=it.querySelector('.ab');b.style.height=b.scrollHeight+'px';b.offsetHeight;b.style.height='0px';};
   const fit=()=>items.forEach(it=>{const L=it.querySelector('.aleft');
     if(!it.classList.contains('on')){L.style.height='';return;}
@@ -404,9 +406,14 @@ function setAcc(m){$('#accWrapH').style.display=m==='H'?'block':'none';$('#acc2'
   addEventListener('resize',fit);
   items.forEach(it=>{if(it.classList.contains('on'))it.querySelector('.ab').style.height='auto';
     const go=()=>{if(it.classList.contains('on'))return;
+      const a0=it.getBoundingClientRect().top, tgt=(a0<90||a0>innerHeight*.6)?100:a0;
       items.forEach(o=>{if(o.classList.contains('on')){o.classList.remove('on');close(o);}});
       it.classList.add('on');open(it);
-      setTimeout(()=>{const r=it.getBoundingClientRect();if(r.top<80||r.top>innerHeight*.6)window.scrollTo({top:r.top+scrollY-100,behavior:'smooth'});},600);};
+      const t0=performance.now(),D=900,E=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+      const step=now=>{const k=Math.min(1,(now-t0)/D),want=a0+(tgt-a0)*E(k),cur=it.getBoundingClientRect().top;
+        if(Math.abs(cur-want)>.5)window.scrollTo({top:scrollY+(cur-want),behavior:'instant'});
+        if(k<1)requestAnimationFrame(step);};
+      requestAnimationFrame(step);};
     it.querySelector('.aside').addEventListener('click',go);it.querySelector('.aar').addEventListener('click',go);});
   setTimeout(fit,50);addEventListener('load',fit);
 })();
