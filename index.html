@@ -48,10 +48,12 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 /* language */
 #lang{margin-left:auto;position:relative}
 #lang .sel{position:relative;z-index:2;width:114px;height:42px;border:0;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;
-  font-weight:500;font-size:15px;line-height:18px;letter-spacing:-.4px;color:#222;background:transparent;cursor:pointer;transition:background .2s,border-radius .2s}
+  font-weight:500;font-size:15px;line-height:18px;letter-spacing:-.4px;color:#222;background:transparent;cursor:pointer;transition:background .2s,border-radius .2s,box-shadow .2s}
 #lang .sel svg{flex:none}
 #lang:hover .sel{background:rgba(237,239,242,.5)}
-#lang.open .sel{background:#fff;border-radius:10px 10px 0 0}
+#lang.open .sel{background:#fff;border-radius:10px 10px 0 0;box-shadow:0 4px 8px rgba(34,34,34,.16);clip-path:inset(-20px -20px 0 -20px)}
+#lang .sel svg{transition:transform .25s}
+#lang.open .sel svg{transform:rotate(180deg)}
 #lang ul{position:absolute;right:0;top:42px;width:114px;list-style:none;margin:0;background:#fff;border-radius:0 0 10px 10px;padding:0 0 8px;
   box-shadow:0 4px 8px rgba(34,34,34,.16);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .2s,transform .2s}
 #lang.open ul{opacity:1;transform:none;pointer-events:auto}
