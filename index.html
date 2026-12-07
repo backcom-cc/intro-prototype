@@ -23,7 +23,8 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 #s6{position:fixed!important;left:0;right:0;bottom:0;z-index:0}
 .vid{position:absolute;border-radius:20px;overflow:hidden;background:#e9eefb}
 .vid video{display:block;width:100%;height:100%;object-fit:cover}
-#heroVid{left:50%;margin-left:-360px;top:408px;width:720px;height:405px;z-index:3;box-shadow:0 20px 60px rgba(87,120,200,.18)}
+#heroVid{left:50%;margin-left:-360px;top:407.5px;width:720px;height:405px;z-index:3;box-shadow:0 4px 60px rgba(154,190,245,.6)}
+#heroVidSh{position:absolute;left:50%;margin-left:-284px;top:702px;width:567px;height:131px;z-index:2;pointer-events:none;background:linear-gradient(90deg,#adcfff 0%,#d4d6ff 79.3%,#ebbeff 100%);filter:blur(50px)}
 #heroBg,.bg2560{position:absolute;left:50%;top:0;width:2560px;height:611px;margin-left:-1280px;background:url(img/hero2560.webp) 0 0/2560px 100% no-repeat}
 #gnb{position:fixed;left:0;right:0;top:0;height:76px;z-index:50;pointer-events:none}
 #gnb .bar{position:relative;max-width:1920px;margin:0 auto;height:76px;display:flex;align-items:center;padding:0 40px;pointer-events:auto;
@@ -143,7 +144,7 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 </header>
 
 <main>
-<div class="vid" id="heroVid"><video src="media/cic40-forme-52s.mp4" autoplay muted loop playsinline preload="auto"></video></div>
+<div id="heroVidSh"></div><div class="vid" id="heroVid"><video src="media/cic40-forme-52s.mp4" autoplay muted loop playsinline preload="auto"></video></div>
 <section class="sec bleed" id="s0" style="height:611px;--bg:url(img/hero2560.webp)"><div id="heroBg"></div><div class="stage">
   <img src="img/hero_title.webp?v=3" alt="Beyond Learning, Grow with AI" style="position:absolute;left:564px;top:138px;width:792px">
   <div class="t" style="left:564px;top:304px;width:794px;font-size:19px;line-height:26px;letter-spacing:-0.5px;font-weight:500;text-align:center;color:#585d72;">AI가 나를 이해하고, 필요한 학습을 먼저 찾아 제안합니다.</div>
