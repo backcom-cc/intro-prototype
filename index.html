@@ -79,8 +79,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .ltab:not(.on):hover{background:rgba(237,239,242,.5)}
 .ltab:not(.on):hover b,.ltab:not(.on):hover span{opacity:1}
 .ltab.on{margin-bottom:136px;cursor:default}
-#lnProg{position:absolute;left:0;top:36px;width:3px;height:84px;background:#d6dbe2;transition:top .45s cubic-bezier(.3,.7,.2,1)}
-#lnProg i{position:absolute;left:0;top:0;right:0;height:0;background:#222}
+#lnRail{position:absolute;left:0;top:36px;width:3px;height:508px;background:rgba(214,219,226,.5)}
+#lnProg{position:absolute;left:0;top:36px;width:3px;height:84px;background:#222;transition:top .45s cubic-bezier(.3,.7,.2,1)}
 
 /* ---------- accordion ---------- */
 #acc{position:absolute;left:360px;top:266px;width:1200px;height:460px;display:flex;gap:16px}
@@ -201,7 +201,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 <div class="t" style="left:360px;top:112px;width:550px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:left;white-space:nowrap;color:#222222;">찾고 싶은 학습을 더 쉽고 빠르게 찾아요!</div>
 <div class="t" style="left:360px;top:162px;width:256px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:320px;width:336px;"><span class="g">학습자료 전체보기</span></div>
 <div class="t" style="left:976px;top:158px;width:586px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:right;color:#585d72;">과정부터 콘텐츠까지 한곳에서 탐색하고,<br>원하는 조건으로 필요한 학습을 빠르게 찾아보세요.</div>
-  <div id="lnWrap"><div id="lnProg"><i></i></div><div id="lnList"><button class="ltab on" data-k="0"><b>모든 학습자료를 한곳에</b><span>과정·콘텐츠·글로벌 콘텐츠 통합 탐색</span></button>
+  <div id="lnWrap"><div id="lnRail"></div><div id="lnProg"></div><div id="lnList"><button class="ltab on" data-k="0"><b>모든 학습자료를 한곳에</b><span>과정·콘텐츠·글로벌 콘텐츠 통합 탐색</span></button>
 <button class="ltab" data-k="1"><b>원하는 조건으로 간편하게</b><span>다양한 필터를 조합해 필요한 학습 검색</span></button>
 <button class="ltab" data-k="2"><b>선택한 조건을 한눈에</b><span>적용한 필터 확인 · 해제 · 초기화</span></button>
 <button class="ltab" data-k="3"><b>클릭 없이 상세 정보까지</b><span>마우스를 올려 콘텐츠 주요 정보 미리 확인</span></button></div></div>
@@ -320,10 +320,9 @@ function watch(el,fn,th=.35){new IntersectionObserver(es=>fn(es[0].isIntersectin
 })();
 
 /* Learning */
-(()=>{const tabs=$$('.ltab'), prog=$('#lnProg'), fill=prog.querySelector('i'), layers=[$('#lnCat')]; let shown=false;
+(()=>{const tabs=$$('.ltab'), prog=$('#lnProg'), layers=[$('#lnCat')]; let shown=false;
   const c=controller({root:$('#lnWrap'),count:4,
-    show:k=>{tabs.forEach((t,j)=>t.classList.toggle('on',j===k)); prog.style.top=(36+96*k)+'px'; fill.style.height='0'; replay(layers);},
-    progress:(k,p)=>{fill.style.height=(p*84)+'px';}});
+    show:k=>{tabs.forEach((t,j)=>t.classList.toggle('on',j===k)); prog.style.top=(36+96*k)+'px'; replay(layers);}});
   tabs.forEach((t,k)=>t.addEventListener('click',()=>{ if(k!==c.cur) c.go(k); }));
   watch($('#lnWrap'),v=>{c.setVisible(v); if(v&&!shown){shown=true;reveal(layers);}},.3);
 })();
