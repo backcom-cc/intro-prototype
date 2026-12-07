@@ -23,7 +23,7 @@ main{position:relative}
 .vid{position:absolute;border-radius:20px;overflow:hidden;background:#e9eefb}
 .vid video{display:block;width:100%;height:100%;object-fit:cover}
 #heroVid{left:50%;margin-left:-360px;top:408px;width:720px;height:405px;z-index:3;box-shadow:0 20px 60px rgba(87,120,200,.18)}
-#heroBg{position:absolute;left:50%;top:0;width:2560px;height:611px;margin-left:-1280px;background:url(img/hero2560.webp) 0 0/2560px 611px no-repeat}
+#heroBg,.bg2560{position:absolute;left:50%;top:0;width:2560px;height:611px;margin-left:-1280px;background:url(img/hero2560.webp) 0 0/2560px 100% no-repeat}
 #gnb{position:fixed;left:0;right:0;top:0;height:76px;z-index:50;pointer-events:none}
 #gnb .bar{position:relative;max-width:1920px;margin:0 auto;height:76px;display:flex;align-items:center;padding:0 40px;pointer-events:auto;
   border-radius:100px;transition:max-width .45s cubic-bezier(.2,.7,.2,1),height .45s,margin .45s,background .35s,box-shadow .35s,padding .45s}
@@ -249,8 +249,8 @@ main{position:relative}
   <div class="ctaHit" title="학습 시작하기"></div>
 </div></section>
 
-<section class="sec bleed" id="s6" style="height:334px;--bg:url(img/footer.webp)"><div class="stage">
-  <img class="plate" src="img/footer.webp" alt="">
+<section class="sec bleed" id="s6" style="height:334px;--bg:url(img/footer2560.webp)"><div class="bg2560" style="background-image:url(img/footer2560.webp);height:334px"></div><div class="stage">
+  <img class="plate" src="img/footer_fg.webp" alt="">
   <div class="t" style="left:360px;top:60px;width:1202px;font-size:23px;line-height:30px;letter-spacing:-0.7px;font-weight:700;text-align:center;color:#222222;">모바일 APP에서<br>더 자주 편리하게 CiC를 만나보세요</div>
 <div class="t" style="left:482px;top:300px;width:47px;font-size:13px;line-height:18px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#585d72;">고객 센터</div>
 <div class="t" style="left:533px;top:300px;width:91px;font-size:13px;line-height:18px;letter-spacing:-0.4px;font-weight:500;text-align:right;white-space:nowrap;left:453px;width:171px;color:#585d72;">+82-1833-2661</div>
