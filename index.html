@@ -25,9 +25,13 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 .vid video{display:block;width:100%;height:100%;object-fit:cover}
 #heroVid{left:50%;margin-left:-360px;top:407.5px;width:720px;height:405px;z-index:3;box-shadow:0 4px 60px rgba(154,190,245,.6)}
 #heroVidSh{position:absolute;left:50%;margin-left:-284px;top:702px;width:567px;height:131px;z-index:2;pointer-events:none;background:linear-gradient(90deg,#adcfff 0%,#d4d6ff 79.3%,#ebbeff 100%);filter:blur(50px)}
-#heroBg,.bg2560{position:absolute;left:50%;top:0;width:2560px;height:611px;margin-left:-1280px;background:url(img/hero2560.webp?v=4) 0 0/2560px 100% no-repeat}
-#heroBg{left:0;right:0;width:auto;margin-left:0;background-position:50% 0;background-size:2560px 611px;border-radius:0 0 40px 40px}
-body.heroB #heroBg{background-image:url(img/hero2560_b.webp);border-radius:0}
+#heroBg,.bg2560{position:absolute;left:50%;top:0;width:2560px;height:611px;margin-left:-1280px;background:url(img/hero2560.webp?v=5) 0 0/2560px 100% no-repeat}
+#heroBg{left:0;right:0;width:auto;margin-left:0;background-position:50% 0;background-size:2560px 611px}
+body.heroB #heroBg{background-image:url(img/hero2560_b.webp)}
+#footBg{background-image:url(img/footer2560_a.webp?v=1)}
+body.heroB #footBg{background-image:url(img/footer2560_b.webp)}
+body.heroB #s0{--bg:url(img/hero2560_b.webp)!important}
+body.heroB #s6{--bg:url(img/footer2560_b.webp)!important}
 .rwrap{position:absolute;left:40px;right:40px;top:60px;height:931px;border-radius:40px;background:#f8f9ff;overflow:hidden}
 .rwrap i{position:absolute;left:50%;top:503px;width:1393px;height:805px;margin-left:-696.5px;border-radius:50%;background:#93c3ff;filter:blur(200px)}
 #gnb{position:fixed;left:0;right:0;top:0;height:76px;z-index:50;pointer-events:none}
@@ -144,7 +148,7 @@ body.heroB #heroBg{background-image:url(img/hero2560_b.webp);border-radius:0}
 #acc .p.on .iOff{opacity:0;transition:opacity .2s ease 0s}
 
 /* global CTA button hover */
-.ctaHit{position:absolute;left:1324px;top:739px;width:160px;height:48px;border-radius:100px;cursor:pointer}
+.ctaHit{position:absolute;left:1324px;top:719px;width:160px;height:48px;border-radius:100px;cursor:pointer}
 
 /* ---------- test panel ---------- */
 #panel{position:fixed;right:16px;bottom:16px;z-index:99;background:rgba(20,22,30,.86);color:#fff;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.4;width:230px;backdrop-filter:blur(8px)}
@@ -177,7 +181,7 @@ body.heroB #heroBg{background-image:url(img/hero2560_b.webp);border-radius:0}
 
 <main>
 <div id="heroVidSh"></div><div class="vid" id="heroVid"><video src="media/cic40-forme-52s.mp4" autoplay muted loop playsinline preload="auto"></video></div>
-<section class="sec bleed" id="s0" style="height:611px;--bg:url(img/hero2560.webp?v=4)"><div id="heroBg"></div><div class="stage">
+<section class="sec bleed" id="s0" style="height:611px;--bg:url(img/hero2560.webp?v=5)"><div id="heroBg"></div><div class="stage">
   <img src="img/hero_title.webp?v=3" alt="Beyond Learning, Grow with AI" style="position:absolute;left:564px;top:138px;width:792px">
   <div class="t" style="left:564px;top:304px;width:794px;font-size:19px;line-height:26px;letter-spacing:-0.5px;font-weight:500;text-align:center;color:#585d72;">AI가 나를 이해하고, 필요한 학습을 먼저 찾아 제안합니다.</div>
 </div></section>
@@ -288,9 +292,9 @@ body.heroB #heroBg{background-image:url(img/hero2560_b.webp);border-radius:0}
 </div>
 </section>
 
-<section class="sec white" id="s5" style="height:913px"><div class="stage">
+<section class="sec white" id="s5" style="height:873px"><div class="stage">
   <div class="vid" style="left:360px;top:310px;width:540px;height:303px;z-index:2"><video src="media/cic40-global.mp4" autoplay muted loop playsinline preload="auto"></video></div>
-  <img class="plate" src="img/global.webp" alt="">
+  <img class="plate" src="img/global.webp?v=4" alt="">
   <div class="t" style="left:917px;top:66px;width:86px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#257cff;">13개 언어 지원</div>
 <div class="t" style="left:808px;top:112px;width:304px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:768px;width:384px;"><span class="g">국내를 넘어 글로벌</span><span style="color:#222222">로,</span></div>
 <div class="t" style="left:792.5px;top:162px;width:335px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:752.5px;width:415px;color:#222222;">배움의 범위가 넓어져요!</div>
@@ -301,14 +305,14 @@ body.heroB #heroBg{background-image:url(img/hero2560_b.webp);border-radius:0}
 <div class="t" style="left:960px;top:490px;width:491px;font-size:23px;line-height:30px;letter-spacing:-0.7px;font-weight:700;text-align:left;color:#222222;">자막 · 실시간 번역 품질 향상</div>
 <div class="t" style="left:960px;top:538px;width:491px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">영상 자막과 실시간 번역 품질을 높여<br>글로벌 임직원 간 원활한 소통을 지원해요.</div>
 <div class="t" style="left:1479px;top:496px;width:71px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">번역 품질 ↑</div>
-<div class="t" style="left:436px;top:728px;width:547px;font-size:17px;line-height:20px;letter-spacing:0.17px;font-weight:600;text-align:left;opacity:0.7;color:#ffffff;">Start Your Learning with CiC</div>
-<div class="t" style="left:436px;top:758px;width:545px;font-size:33px;line-height:40px;letter-spacing:-0.33px;font-weight:700;text-align:left;white-space:nowrap;color:#ffffff;">새로운 CiC에서 나만의 배움을 시작하세요.</div>
-<div class="t" style="left:1344px;top:751px;width:90px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:600;text-align:left;white-space:nowrap;color:#222222;">학습 시작하기</div>
+<div class="t" style="left:436px;top:710px;width:465px;font-size:17px;line-height:20px;letter-spacing:0.17px;font-weight:600;text-align:left;opacity:0.7;color:#ffffff;">Start Your Learning with CiC</div>
+<div class="t" style="left:436px;top:740px;width:465px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;text-align:left;white-space:nowrap;color:#ffffff;">새로운 CiC에서 나만의 배움을 시작하세요.</div>
+<div class="t" style="left:1344px;top:731px;width:90px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:600;text-align:left;white-space:nowrap;color:#222222;">학습 시작하기</div>
   <div class="ctaHit" title="학습 시작하기"></div>
 </div></section>
 
 </main>
-<section class="sec bleed" id="s6" style="height:334px;--bg:url(img/footer2560.webp)"><div class="bg2560" style="background-image:url(img/footer2560.webp);height:334px"></div><div class="stage">
+<section class="sec bleed" id="s6" style="height:334px;--bg:url(img/footer2560_a.webp)"><div class="bg2560" id="footBg" style="height:334px"></div><div class="stage">
   <img class="plate" src="img/footer_fg.webp" alt="">
   <div class="t" style="left:360px;top:60px;width:1202px;font-size:23px;line-height:30px;letter-spacing:-0.7px;font-weight:700;text-align:center;color:#222222;">모바일 APP에서<br>더 자주 편리하게 CiC를 만나보세요</div>
 <div class="t" style="left:482px;top:300px;width:47px;font-size:13px;line-height:18px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#585d72;">고객 센터</div>
@@ -321,8 +325,8 @@ body.heroB #heroBg{background-image:url(img/hero2560_b.webp);border-radius:0}
 
 <div id="panel">
   <button class="x" onclick="panel.classList.toggle('min')">–</button>
-  <b>히어로 비주얼</b>
-  <div class="row"><button id="hA" class="on" onclick="setHero('A')">A 배너 비주얼</button><button id="hB" onclick="setHero('B')">B 기존</button></div>
+  <b>히어로·푸터 비주얼</b>
+  <div class="row"><button id="hA" class="on" onclick="setHero('A')">A 구 (배너)</button><button id="hB" onclick="setHero('B')">B 오브젝트</button></div>
   <b>GNB 스크롤 상태</b>
   <div class="row"><button id="mA" class="on" onclick="setMode('A')">A 메뉴만 캡슐</button><button id="mB" onclick="setMode('B')">B 전체 바</button></div>
   <!-- 가로 아코디언 토글 (보관용, 숨김) -->
