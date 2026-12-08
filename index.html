@@ -163,7 +163,7 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=4)!important}
 #panel.min::before{content:'테스트 옵션'}
 </style>
 </head>
-<body>
+<body class="heroB">
 
 <header id="gnb">
   <div class="bar">
@@ -341,7 +341,7 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=4)!important}
 <div id="panel">
   <button class="x" onclick="panel.classList.toggle('min')">–</button>
   <b>히어로·푸터 비주얼</b>
-  <div class="row"><button id="hA" class="on" onclick="setHero('A')">A (CiC 프로모션)</button><button id="hB" onclick="setHero('B')">B (New 오브젝트)</button></div>
+  <div class="row"><button id="hA" onclick="setHero('A')">A (CiC 프로모션)</button><button id="hB" class="on" onclick="setHero('B')">B (New 오브젝트)</button></div>
   <b>GNB 스크롤 상태</b>
   <div class="row"><button id="mA" class="on" onclick="setMode('A')">A 메뉴만 캡슐</button><button id="mB" onclick="setMode('B')">B 전체 바</button></div>
   <!-- 가로 아코디언 토글 (보관용, 숨김) -->
