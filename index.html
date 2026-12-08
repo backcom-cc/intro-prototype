@@ -299,14 +299,8 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=6)!important}
 
 <div id="panel">
   <button class="x" onclick="panel.classList.toggle('min')">–</button>
-  <b>히어로·푸터 비주얼</b>
-  <div class="row"><button id="hA" onclick="setHero('A')">A (CiC 프로모션)</button><button id="hB" class="on" onclick="setHero('B')">B (New 오브젝트)</button></div>
-  <b>GNB 스크롤 상태</b>
-  <div class="row"><button id="mA" class="on" onclick="setMode('A')">A 메뉴만 캡슐</button><button id="mB" onclick="setMode('B')">B 전체 바</button></div>
   <b>기존 서비스</b>
   <div class="row"><button id="accT2" class="on" onclick="setAcc('T')">탭형</button><button id="accH" onclick="setAcc('H')">가로 아코디언</button></div>
-  <b>탭·아코디언 자동 넘김 (6초)</b>
-  <div class="row"><button id="aOn" class="on" onclick="setAuto(true)">켜기</button><button id="aOff" onclick="setAuto(false)">끄기</button></div>
 </div>
 
 <script>
@@ -389,7 +383,7 @@ function setAcc(m){$('#accWrapH').style.display=m==='H'?'block':'none';$('#accT'
   watch(W,v=>c.setVisible(v),.35);
 })();
 
-window.setAuto=v=>{auto=v;aOn.classList.toggle('on',v);aOff.classList.toggle('on',!v);ctrls.forEach(c=>c.reset());};
+
 (function loop(now){ctrls.forEach(c=>c.tick(now));requestAnimationFrame(loop);})(performance.now());
 </script>
 </body>
