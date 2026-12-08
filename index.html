@@ -106,7 +106,13 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=6)!important}
 #acc{position:absolute;left:360px;top:266px;width:1200px;height:460px;display:flex;gap:16px}
 #accT .tS{position:absolute;left:0;top:0;width:1200px;opacity:0;transition:opacity .35s ease;pointer-events:none}
 #accT .tS.on{opacity:1}
-#accT .tH{position:absolute;top:4px;width:150px;height:40px;border:0;background:none;cursor:pointer;border-radius:999px;padding:0}
+#accT .tCov{position:absolute;left:345px;top:0;width:510px;height:66px;background:#f5f8ff}
+#accT .tTrack{position:absolute;left:371px;top:0;width:458px;height:48px;border-radius:100px;background:rgba(228,231,243,.8)}
+#accT .tCap{position:absolute;left:4px;top:4px;width:150px;height:40px;border-radius:100px;background:#fff;box-shadow:0 2px 12px rgba(123,134,154,.25);transition:transform .5s cubic-bezier(.65,0,.35,1)}
+#accT .tH{position:absolute;top:4px;text-align:center;width:150px;height:40px;border:0;background:none;cursor:pointer;border-radius:100px;padding:0;font:500 17px/24px Pretendard,sans-serif;letter-spacing:-.5px;color:#585d72;transition:color .3s}
+#accT .tH:nth-of-type(1){left:4px}#accT .tH:nth-of-type(2){left:154px}#accT .tH:nth-of-type(3){left:304px}
+#accT .tH.on{font-weight:700;color:#222}
+#accT .tH:not(.on):hover{color:#222}
 #acc .p{position:relative;height:460px;width:150px;border-radius:16px;overflow:hidden;cursor:pointer;flex:none;transition:width .55s cubic-bezier(.3,.7,.2,1)}
 #acc .p.on{width:868px;cursor:default}
 #acc .p img{position:absolute;left:0;top:0;height:460px}
@@ -256,7 +262,8 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=6)!important}
   <img class="tS on" src="img/svc_tab0.webp?v=2" style="height:466px" alt="">
   <img class="tS" src="img/svc_tab1.webp?v=2" style="height:574px" alt="">
   <img class="tS" src="img/svc_tab2.webp?v=2" style="height:570px" alt="">
-  <button class="tH" style="left:375px" aria-label="Feed"></button><button class="tH" style="left:525px" aria-label="Campus"></button><button class="tH" style="left:675px" aria-label="My Learning"></button>
+  <div class="tCov"></div>
+  <div class="tTrack"><div class="tCap"></div><button class="tH on">Feed</button><button class="tH">Campus</button><button class="tH">My Learning</button></div>
 </div>
 </section>
 
@@ -377,7 +384,7 @@ function setHero(m){document.body.classList.toggle('heroB',m==='B');$('#hA').cla
 function setAcc(m){$('#accWrapH').style.display=m==='H'?'block':'none';$('#accT').style.display=m==='T'?'block':'none';
   $('#accT2').classList.toggle('on',m==='T');$('#accH').classList.toggle('on',m==='H');}
 (()=>{const S=$$('#accT .tS'),H=$$('#accT .tH'),W=$('#accT'),hs=[466,574,570];
-  const c=controller({root:W,count:3,show:k=>{S.forEach((x,j)=>x.classList.toggle('on',j===k));W.style.height=hs[k]+'px';}});
+  const c=controller({root:W,count:3,show:k=>{S.forEach((x,j)=>x.classList.toggle('on',j===k));H.forEach((x,j)=>x.classList.toggle('on',j===k));$('#accT .tCap').style.transform='translateX('+(150*k)+'px)';W.style.height=hs[k]+'px';}});
   H.forEach((h,k)=>h.addEventListener('click',()=>{ if(k!==c.cur) c.go(k); }));
   watch(W,v=>c.setVisible(v),.35);
 })();
