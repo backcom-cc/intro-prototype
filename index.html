@@ -29,9 +29,9 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 #heroBg{left:0;right:0;width:auto;margin-left:0;background-position:50% 0;background-size:2560px 611px}
 body.heroB #heroBg{background-image:url(img/hero2560_b.webp?v=2)}
 #footBg{background-image:url(img/footer2560_a.webp?v=1)}
-body.heroB #footBg{background-image:url(img/footer2560_b.webp?v=4)}
+body.heroB #footBg{background-image:url(img/footer2560_b.webp?v=5)}
 body.heroB #s0{--bg:url(img/hero2560_b.webp?v=2)!important}
-body.heroB #s6{--bg:url(img/footer2560_b.webp?v=4)!important}
+body.heroB #s6{--bg:url(img/footer2560_b.webp?v=5)!important}
 .rwrap{position:absolute;left:40px;right:40px;top:60px;height:931px;border-radius:40px;background:#f8f9ff;overflow:hidden}
 .rwrap i{position:absolute;left:50%;top:503px;width:1393px;height:805px;margin-left:-696.5px;border-radius:50%;background:#93c3ff;filter:blur(200px)}
 #gnb{position:fixed;left:0;right:0;top:0;height:76px;z-index:50;pointer-events:none}
@@ -42,7 +42,7 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=4)!important}
   border:1px solid transparent;transition:background .35s,border-color .35s,box-shadow .35s,top .45s}
 #gnb .menu .cap{position:absolute;top:8px;height:48px;border-radius:999px;background:linear-gradient(90deg,#8abeff -14.3%,#579cff 32%,#aa99ff 94.3%);background:linear-gradient(90deg,#aa99ff 0%,#579cff 57%,#8abeff 100%);
   opacity:0;transition:left .4s cubic-bezier(.2,.7,.2,1),width .4s cubic-bezier(.2,.7,.2,1),opacity .3s}
-#gnb .menu a{position:relative;height:48px;padding:12px 27px;font-weight:600;font-size:17px;line-height:24px;letter-spacing:-.5px;color:#2e2f33;text-decoration:none;white-space:nowrap;transition:color .3s}
+#gnb .menu a{position:relative;height:48px;padding:12px 36px;font-weight:600;font-size:17px;line-height:24px;letter-spacing:-.5px;color:#2e2f33;text-decoration:none;white-space:nowrap;transition:color .3s}
 #gnb .menu a:hover{color:#579cff}
 #gnb.scrolled .menu{background:rgba(255,255,255,.4);border-color:rgba(255,255,255,.2);box-shadow:0 4px 16px rgba(76,98,131,.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 #gnb.scrolled .menu .cap{opacity:1}
@@ -68,6 +68,7 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=4)!important}
 #lang li.on{display:none}
 
 /* ---------- reveal layers ---------- */
+.chipbg{position:absolute;height:32px;border-radius:8px;background:#e9edff}
 .lay{position:absolute;opacity:0;transform:translateY(16px);transition:opacity .2s ease,transform .2s ease}
 .lay.in{opacity:1;transform:none;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .lay img{display:block;position:absolute}
@@ -139,16 +140,16 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=4)!important}
 #acc2 .atd{margin-top:10px;font-size:17px;line-height:24px;letter-spacing:-.5px;font-weight:500;color:#585d72}
 /* ---------- accordion (old) ---------- */
 #acc{position:absolute;left:360px;top:266px;width:1200px;height:460px;display:flex;gap:16px}
-#acc .p{position:relative;height:460px;width:200px;border-radius:16px;overflow:hidden;cursor:pointer;flex:none;transition:width .55s cubic-bezier(.3,.7,.2,1)}
-#acc .p.on{width:768px;cursor:default}
+#acc .p{position:relative;height:460px;width:150px;border-radius:16px;overflow:hidden;cursor:pointer;flex:none;transition:width .55s cubic-bezier(.3,.7,.2,1)}
+#acc .p.on{width:868px;cursor:default}
 #acc .p img{position:absolute;left:0;top:0;height:460px}
-#acc .p .iOn{width:768px;opacity:0;transition:opacity .3s ease .3s}
+#acc .p .iOn{width:870px;opacity:0;transition:opacity .3s ease .3s}
 #acc .p.on .iOn{opacity:1;transition:opacity .25s ease 0s}
-#acc .p .iOff{width:200px;opacity:1;transition:opacity .3s ease .3s}
+#acc .p .iOff{width:150px;opacity:1;transition:opacity .3s ease .3s}
 #acc .p.on .iOff{opacity:0;transition:opacity .2s ease 0s}
 
 /* global CTA button hover */
-.ctaHit{position:absolute;left:1324px;top:719px;width:160px;height:48px;border-radius:100px;cursor:pointer}
+.ctaHit{position:absolute;left:1324px;top:675px;width:160px;height:48px;border-radius:100px;cursor:pointer}
 
 /* ---------- test panel ---------- */
 #panel{position:fixed;right:16px;bottom:16px;z-index:99;background:rgba(20,22,30,.86);color:#fff;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.4;width:300px;backdrop-filter:blur(8px)}
@@ -186,36 +187,35 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=4)!important}
   <div class="t" style="left:564px;top:304px;width:794px;font-size:19px;line-height:26px;letter-spacing:-0.5px;font-weight:500;text-align:center;color:#585d72;">AI가 나를 이해하고, 필요한 학습을 먼저 찾아 제안합니다.</div>
 </div></section>
 
-<section class="sec white" id="s1" style="height:1614px"><div class="stage">
-  <img class="plate" src="img/forme2.webp?v=3" alt="">
-  <div class="lay" id="fmModal" data-d="350" style="left:1151.5px;top:529.5px;width:400px;height:373px"><img src="img/fm_modal.webp?v=4" style="position:absolute;left:0;top:0;width:400px" alt=""></div>
-<div class="t" style="left:924.5px;top:278px;width:71px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#257cff;">AI 개인화 홈</div>
-<div class="t" style="left:788.5px;top:324px;width:343px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:748.5px;width:423px;color:#222222;">학습도 이제 나에게 맞춤!</div>
-<div class="t" style="left:743.5px;top:374px;width:315px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:703.5px;width:395px;color:#222222;">AI로 달라지는 학습 홈,</div>
-<div class="t" style="left:1063.5px;top:374px;width:113px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:1023.5px;width:193px;"><span class="g">For Me</span></div>
-<div class="t" style="left:360px;top:438px;width:1200px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:center;color:#585d72;">AI가 학습자 프로파일을 분석해, 나에게 맞춰 달라지는 학습 경험을 제공해요.</div>
-<div class="t" style="left:460px;top:568px;width:467px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;text-align:left;color:#222222;">단 1분 Survey로<br>나에게 꼭 맞는 학습 홈이 완성</div>
-<div class="t" style="left:460px;top:664px;width:467px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">나의 직군·직무와 관심사를 알려주세요.<br>AI가 나에게 필요한 학습을 추천해 맞춤 학습 홈을 완성해요.</div>
-<div class="t" style="left:470px;top:746px;width:83px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">1분이면 완료</div>
-<div class="t" style="left:583px;top:746px;width:94px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">직군·직무 선택</div>
-<div class="t" style="left:707px;top:746px;width:93px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">관심 분야 설정</div>
-<div class="t" style="left:470px;top:788px;width:108px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">언제든 다시 설정</div>
-<div class="t" style="left:1017px;top:965px;width:483px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;text-align:left;color:#222222;">다양한 관점의 큐레이션</div>
-<div class="t" style="left:1017px;top:1025px;width:483px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">AI가 수강 이력·관심사·직무를 분석해<br>나에게 필요한 학습을 주제별로 추천해요.</div>
-<div class="t" style="left:1027px;top:1101px;width:90px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">검색이력 분석</div>
-<div class="t" style="left:1147px;top:1101px;width:90px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">학습이력 분석</div>
-<div class="t" style="left:1267px;top:1101px;width:108px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">관심사 맞춤 추천</div>
-<div style="position:absolute;left:1016px;top:1138px;width:130px;height:34px;background:#fff;"></div><div class="t" style="left:1017px;top:1139px;padding:4px 10px;border-radius:8px;background:#f3f5f7;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">직무 맞춤 추천</div>
-<div class="t" style="left:460px;top:1359px;width:467px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;text-align:left;color:#222222;">개인화 학습과 활동 지원</div>
-<div class="t" style="left:460px;top:1419px;width:467px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">자주 쓰는 메뉴와 캠퍼스를 바로가기로 구성해<br>나만의 학습 홈을 만들 수 있어요.</div>
-<div class="t" style="left:470px;top:1501px;width:93px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">자주 쓰는 메뉴</div>
-<div class="t" style="left:593px;top:1501px;width:104px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">즐겨찾는 캠퍼스</div>
-<div class="t" style="left:727px;top:1501px;width:108px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">내 마음대로 배치</div>
+<section class="sec white" id="s1" style="height:1570px"><div class="stage">
+  <img class="plate" src="img/forme3.webp?v=1" alt="">
+<div class="t" style="left:370px;top:278px;width:71px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">AI 개인화 홈</div>
+<div class="t" style="left:360px;top:324px;width:343px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:left;white-space:nowrap;color:#222222;">학습도 이제 나에게 맞춤!</div>
+<div class="t" style="left:320px;top:374px;width:395px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;color:#222222;">AI로 달라지는 학습 홈,</div>
+<div class="t" style="left:640px;top:374px;width:193px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;"><span class="g">For Me</span></div>
+<div class="t" style="left:976px;top:394px;width:584px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:right;color:#585d72;">AI가 학습자 프로파일을 분석해, 나에게 맞춰 달라지는 학습 경험을 제공해요.</div>
+<div class="t" style="left:360px;top:545px;width:560px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;text-align:left;color:#222222;">단 1분 Survey로<br>나에게 꼭 맞는 학습 홈이 완성</div>
+<div class="t" style="left:360px;top:641px;width:560px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">나의 직군·직무와 관심사를 알려주세요. <br>AI가 나에게 필요한 학습을 추천해 맞춤 학습 홈을 완성해요.</div>
+<div class="t" style="left:370px;top:723px;width:83px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">1분이면 완료</div>
+<div class="t" style="left:483px;top:723px;width:94px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">직군·직무 선택</div>
+<div class="t" style="left:607px;top:723px;width:93px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">관심 분야 설정</div>
+<div class="t" style="left:730px;top:723px;width:108px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">언제든 다시 설정</div>
+<div class="t" style="left:1000px;top:942px;width:560px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;text-align:left;color:#222222;">다양한 관점의 큐레이션</div>
+<div class="t" style="left:1000px;top:1002px;width:560px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">AI가 수강 이력·관심사·직무를 분석해<br>나에게 필요한 학습을 주제별로 추천해요.</div>
+<div class="t" style="left:1010px;top:1078px;width:90px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">검색이력 분석</div>
+<div class="t" style="left:1130px;top:1078px;width:90px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">학습이력 분석</div>
+<div class="t" style="left:1250px;top:1078px;width:108px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">관심사 맞춤 추천</div>
+<div class="t" style="left:1388px;top:1078px;width:93px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">직무 맞춤 추천</div>
+<div class="t" style="left:360px;top:1315px;width:560px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;text-align:left;color:#222222;">개인화 학습과 활동 지원</div>
+<div class="t" style="left:360px;top:1375px;width:560px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">자주 쓰는 메뉴와 캠퍼스를 바로가기로 구성해<br>나만의 학습 홈을 만들 수 있어요.</div>
+<div class="t" style="left:370px;top:1457px;width:93px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">자주 쓰는 메뉴</div>
+<div class="t" style="left:493px;top:1457px;width:104px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">즐겨찾는 캠퍼스</div>
+<div class="t" style="left:627px;top:1457px;width:108px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">내 마음대로 배치</div>
 </div></section>
 
 <section class="sec white" id="s2" style="height:991px"><div class="rwrap"><i></i></div><div class="stage">
   <img class="plate" src="img/aio_fg.webp" alt="">
-  <div class="t" style="left:370px;top:126px;width:71px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#257cff;">AI 통합 검색</div>
+  <div class="chipbg" style="left:360px;top:120px;width:91px"></div><div class="t" style="left:370px;top:126px;width:71px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">AI 통합 검색</div>
 <div class="t" style="left:360px;top:172px;width:606px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:left;white-space:nowrap;color:#222222;">말하듯 물어보면, 답부터 학습까지 찾아줘요!</div>
 <div class="t" style="left:360px;top:222px;width:200px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:320px;width:280px;"><span class="g">AI Overview</span></div>
 <div class="t" style="left:1217px;top:218px;width:343px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:right;white-space:nowrap;left:1137px;width:423px;color:#585d72;">궁금한 내용을 자유롭게 질문하면,<br>AI가 답변부터 관련 학습 콘텐츠까지 한 번에 추천해요.</div>
@@ -240,7 +240,7 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=4)!important}
 
 <section class="sec white" id="s3" style="height:906px"><div class="stage">
   <img class="plate" src="img/learn.webp" alt="">
-  <div class="t" style="left:370px;top:66px;width:82px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#257cff;">탐색 기능 강화</div>
+  <div class="chipbg" style="left:360px;top:60px;width:102px"></div><div class="t" style="left:370px;top:66px;width:82px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">탐색 기능 강화</div>
 <div class="t" style="left:360px;top:112px;width:550px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:left;white-space:nowrap;color:#222222;">찾고 싶은 학습을 더 쉽고 빠르게 찾아요!</div>
 <div class="t" style="left:360px;top:162px;width:256px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:320px;width:336px;"><span class="g">학습자료 전체보기</span></div>
 <div class="t" style="left:976px;top:158px;width:586px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:right;color:#585d72;">과정부터 콘텐츠까지 한곳에서 탐색하고,<br>원하는 조건으로 필요한 학습을 빠르게 찾아보세요.</div>
@@ -272,20 +272,20 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=4)!important}
 
 <section class="sec white" id="s4" style="background:#f5f7ff;overflow:visible"><div class="stage" style="height:266px">
   <img class="plate" src="img/conv_head.webp" alt="">
-  <div class="t" style="left:370px;top:66px;width:136px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#257cff;">더 편리해진 기존 서비스</div>
+  <div class="chipbg" style="left:360px;top:60px;width:156px"></div><div class="t" style="left:370px;top:66px;width:136px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">더 편리해진 기존 서비스</div>
 <div class="t" style="left:360px;top:112px;width:383px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:left;white-space:nowrap;color:#222222;">소통하고, 배우고, 기록하고!</div>
 <div class="t" style="left:360px;top:162px;width:194px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:320px;width:274px;color:#222222;">일상의 학습이</div>
 <div class="t" style="left:559px;top:162px;width:204px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:519px;width:284px;"><span class="g">더 편리해져요.</span></div>
 <div class="t" style="left:976px;top:182px;width:586px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:right;color:#585d72;">Feed · Campus · My Learning의 새로워진 기능을 만나보세요.</div>
 </div>
-<div id="accWrapH" style="display:none;position:relative;width:1200px;height:460px;margin:0 auto 60px">
+<div id="accWrapH" style="display:block;position:relative;width:1200px;height:460px;margin:0 auto 60px">
   <div id="acc" style="left:0;top:0">
-    <div class="p on"><img class="iOff" src="img/acc_feed_off.webp" alt=""><img class="iOn" src="img/acc_feed_on.webp" alt=""></div>
-    <div class="p"><img class="iOff" src="img/acc_campus_off.webp?v=2" alt=""><img class="iOn" src="img/acc_campus_on.webp?v=2" alt=""></div>
-    <div class="p"><img class="iOff" src="img/acc_ml_off.webp" alt=""><img class="iOn" src="img/acc_ml_on.webp" alt=""></div>
+    <div class="p on"><img class="iOff" src="img/acc_feed_off.webp?v=3" alt=""><img class="iOn" src="img/acc_feed_on.webp?v=3" alt=""></div>
+    <div class="p"><img class="iOff" src="img/acc_campus_off.webp?v=3" alt=""><img class="iOn" src="img/acc_campus_on.webp?v=3" alt=""></div>
+    <div class="p"><img class="iOff" src="img/acc_ml_off.webp?v=3" alt=""><img class="iOn" src="img/acc_ml_on.webp?v=3" alt=""></div>
   </div>
 </div>
-<div id="acc2">
+<div id="acc2" style="display:none">
   <div class="ai on">
     <div class="aleft"><div class="aside"><div class="atl">Feed</div><div class="ads">언제 어디서든 동료들과 자유롭게 소통해 보세요!</div></div></div>
     <div class="aright"><button class="aar" aria-label="Feed 펼치기"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M7 17.5 14 10.5l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -307,22 +307,21 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=4)!important}
 </div>
 </section>
 
-<section class="sec white" id="s5" style="height:873px"><div class="stage">
-  <div class="vid" style="left:360px;top:310px;width:540px;height:303px;z-index:2"><video src="media/cic40-part2.mp4" autoplay muted loop playsinline preload="auto"></video></div>
-  <img class="plate" src="img/global.webp?v=7" alt="">
-  <div class="t" style="left:917px;top:66px;width:86px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#257cff;">13개 언어 지원</div>
-<div class="t" style="left:808px;top:112px;width:304px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:768px;width:384px;"><span class="g">국내를 넘어 글로벌</span><span style="color:#222222">로,</span></div>
-<div class="t" style="left:792.5px;top:162px;width:335px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:752.5px;width:415px;color:#222222;">배움의 범위가 넓어져요!</div>
-<div class="t" style="left:360px;top:226px;width:1202px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:center;color:#585d72;">다양한 언어 지원을 통해 더 많은 임직원이 편리하게 학습할 수 있어요.</div>
-<div class="t" style="left:960px;top:337px;width:505px;font-size:23px;line-height:30px;letter-spacing:-0.7px;font-weight:700;text-align:left;color:#222222;">지원 언어 확대</div>
-<div class="t" style="left:960px;top:385px;width:505px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">기존 4개 언어에서 13개 언어로 확대되어<br>나에게 익숙한 언어로 학습할 수 있어요.</div>
-<div class="t" style="left:1493px;top:343px;width:57px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">13개 언어</div>
-<div class="t" style="left:960px;top:490px;width:491px;font-size:23px;line-height:30px;letter-spacing:-0.7px;font-weight:700;text-align:left;color:#222222;">자막 · 실시간 번역 품질 향상</div>
-<div class="t" style="left:960px;top:538px;width:491px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">영상 자막과 실시간 번역 품질을 높여<br>글로벌 임직원 간 원활한 소통을 지원해요.</div>
-<div class="t" style="left:1479px;top:496px;width:71px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">번역 품질 ↑</div>
-<div class="t" style="left:436px;top:710px;width:465px;font-size:17px;line-height:20px;letter-spacing:0.17px;font-weight:600;text-align:left;opacity:0.7;color:#ffffff;">Start Your Learning with CiC</div>
-<div class="t" style="left:436px;top:740px;width:465px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;text-align:left;white-space:nowrap;color:#ffffff;">새로운 CiC에서 나만의 배움을 시작하세요.</div>
-<div class="t" style="left:1344px;top:731px;width:90px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:600;text-align:left;white-space:nowrap;color:#222222;">학습 시작하기</div>
+<section class="sec white" id="s5" style="height:829px"><div class="stage">
+  <img class="plate" src="img/global2.webp?v=1" alt="">
+<div class="t" style="left:370px;top:66px;width:86px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">13개 언어 지원</div>
+<div class="t" style="left:320px;top:112px;width:384px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;"><span class="g">국내를 넘어 글로벌</span><span style="color:#222222;">로,</span></div>
+<div class="t" style="left:320px;top:162px;width:415px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;color:#222222;">배움의 범위가 넓어져요!</div>
+<div class="t" style="left:976px;top:158px;width:584px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:right;color:#585d72;">다양한 언어 지원을 통해 <br>더 많은 임직원이 편리하게 학습할 수 있어요.</div>
+<div class="t" style="left:960px;top:293px;width:503px;font-size:23px;line-height:30px;letter-spacing:-0.7px;font-weight:700;text-align:left;color:#222222;">지원 언어 확대</div>
+<div class="t" style="left:960px;top:341px;width:503px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">기존 4개 언어에서 13개 언어로 확대되어 <br>나에게 익숙한 언어로 학습할 수 있어요.</div>
+<div class="t" style="left:1493px;top:299px;width:57px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">13개 언어</div>
+<div class="t" style="left:960px;top:446px;width:489px;font-size:23px;line-height:30px;letter-spacing:-0.7px;font-weight:700;text-align:left;color:#222222;">자막 · 실시간 번역 품질 향상</div>
+<div class="t" style="left:960px;top:494px;width:489px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">영상 자막과 실시간 번역 품질을 높여 <br>글로벌 임직원 간 원활한 소통을 지원해요.</div>
+<div class="t" style="left:1479px;top:452px;width:71px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">번역 품질 ↑</div>
+<div class="t" style="left:436px;top:666px;width:465px;font-size:17px;line-height:20px;letter-spacing:0.17px;font-weight:600;text-align:left;opacity:0.7;color:#ffffff;">Start Your Learning with CiC</div>
+<div class="t" style="left:436px;top:696px;width:465px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;text-align:left;color:#ffffff;">새로운 CiC에서 나만의 배움을 시작하세요.</div>
+<div class="t" style="left:1344px;top:687px;width:90px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:600;text-align:left;white-space:nowrap;color:#222222;">학습 시작하기</div>
   <div class="ctaHit" title="학습 시작하기"></div>
 </div></section>
 
@@ -344,9 +343,8 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=4)!important}
   <div class="row"><button id="hA" onclick="setHero('A')">A (CiC 프로모션)</button><button id="hB" class="on" onclick="setHero('B')">B (New 오브젝트)</button></div>
   <b>GNB 스크롤 상태</b>
   <div class="row"><button id="mA" class="on" onclick="setMode('A')">A 메뉴만 캡슐</button><button id="mB" onclick="setMode('B')">B 전체 바</button></div>
-  <!-- 가로 아코디언 토글 (보관용, 숨김) -->
-  <div style="display:none"><b>기존 서비스 아코디언</b>
-  <div class="row"><button id="accV" class="on" onclick="setAcc('V')">세로</button><button id="accH" onclick="setAcc('H')">가로</button></div></div>
+  <b>기존 서비스</b>
+  <div class="row"><button id="accH" class="on" onclick="setAcc('H')">가로 아코디언</button><button id="accV" onclick="setAcc('V')">세로 (이전안)</button></div>
   <b>탭·아코디언 자동 넘김 (6초)</b>
   <div class="row"><button id="aOn" class="on" onclick="setAuto(true)">켜기</button><button id="aOff" onclick="setAuto(false)">끄기</button></div>
 </div>
@@ -421,7 +419,7 @@ function watch(el,fn,th=.35){new IntersectionObserver(es=>fn(es[0].isIntersectin
   ps.forEach((p,k)=>p.addEventListener('click',()=>{ if(k!==c.cur) c.go(k); }));
   watch($('#acc'),v=>c.setVisible(v),.35);
 })();
-{const m=$('#fmModal');watch(m,v=>{if(v)reveal([m]);else hide([m]);},.5);}
+{const m=$('#fmModal');if(m)watch(m,v=>{if(v)reveal([m]);else hide([m]);},.5);}
 function setHero(m){document.body.classList.toggle('heroB',m==='B');$('#hA').classList.toggle('on',m==='A');$('#hB').classList.toggle('on',m==='B');}
 function setAcc(m){$('#accWrapH').style.display=m==='H'?'block':'none';$('#acc2').style.display=m==='V'?'block':'none';
   $('#accV').classList.toggle('on',m==='V');$('#accH').classList.toggle('on',m==='H');}
