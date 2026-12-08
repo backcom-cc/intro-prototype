@@ -102,44 +102,11 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=5)!important}
 #lnProg{position:absolute;left:0;top:36px;width:3px;height:84px;background:#222;transition:top .6s cubic-bezier(.65,0,.25,1)}
 
 /* ---------- vertical accordion ---------- */
-#acc2{width:1200px;margin:0 auto;padding-bottom:60px;border-top:1px solid #d6dbe2}
-#acc2 .ai{padding:10px 0;border-bottom:1px solid #d6dbe2;display:flex;justify-content:space-between;align-items:flex-start}
-#acc2 .ai:last-child{padding-bottom:0;border-bottom:0}
-#acc2 .aleft{width:560px;align-self:flex-start}
-#acc2 .aside{padding:20px 0;cursor:pointer}
-#acc2 .ai.on .aside{position:sticky;top:100px;cursor:default}
-#acc2 .atl{font-size:25px;line-height:32px;letter-spacing:-.7px;font-weight:700;color:#898d9c;transition:color .25s}
-#acc2 .ads{font-size:17px;line-height:24px;letter-spacing:-.5px;font-weight:500;color:#585d72;margin-top:10px;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s cubic-bezier(.45,0,.2,1),opacity .5s ease,margin .6s cubic-bezier(.45,0,.2,1)}
-#acc2 .ai:not(.on) .ads{margin-top:0}
-#acc2 .ai.on .ads{max-height:30px;opacity:1}
-#acc2 .aright{width:600px;display:flex;flex-direction:column;align-items:flex-end}
-#acc2 .aar{border:0;background:none;width:28px;height:28px;padding:0;margin-top:20px;color:#585d72;cursor:pointer;transform:rotate(180deg);transition:transform .35s,color .2s}
-#acc2 .ai{position:relative}
-#acc2 .ai:not(.on){cursor:pointer}
-#acc2 .ai::before{content:"";position:absolute;left:0;right:0;top:10px;height:72px;border-radius:12px;background:rgba(214,219,226,.3);opacity:0;transition:opacity .25s;pointer-events:none}
-#acc2 .ai:not(.on):hover::before{opacity:1}
-#acc2 .aside{transition:padding .25s}
-#acc2 .ai:not(.on):hover .aside{padding-left:12px}
-#acc2 .ai:not(.on):hover .atl{color:#585d72}
-#acc2 .aar{transition:transform .35s,color .2s,margin .25s}
-#acc2 .ai:not(.on):hover .aar{margin-right:12px}
-#acc2 .ai.on .atl{color:#222}
-#acc2 .ai.on .aar{transform:none;color:#222;cursor:default}
-#acc2 .ab{width:600px;height:0;overflow:hidden;transition:height .9s cubic-bezier(.45,0,.2,1)}
-#acc2 .acol{opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease}
-#acc2 .ai.on .acol{opacity:1;transform:none;transition:opacity .7s ease .25s,transform .9s cubic-bezier(.2,.7,.2,1) .2s}
-#acc2 .acol{padding:58px 0 30px}
-#acc2 .ahd{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-#acc2 .ahl{font-size:21px;line-height:28px;letter-spacing:-.6px;font-weight:700;color:#222}
-#acc2 .achip{padding:6px 10px;border-radius:8px;background:#e9edff;color:#5b6cf0;font-size:15px;line-height:20px;letter-spacing:-.4px;font-weight:700}
-#acc2 .acard+.acard{margin-top:44px}
-#acc2 .aimg{width:600px;height:340px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#accdfe 0%,#e1e5ff 74.5%)}
-#acc2 .aimg img{display:block;width:100%;height:100%}
-#acc2 .atx{padding:18px 12px 0}
-#acc2 .ath{font-size:21px;line-height:28px;letter-spacing:-.6px;font-weight:600;color:#222}
-#acc2 .atd{margin-top:10px;font-size:17px;line-height:24px;letter-spacing:-.5px;font-weight:500;color:#585d72}
 /* ---------- accordion (old) ---------- */
 #acc{position:absolute;left:360px;top:266px;width:1200px;height:460px;display:flex;gap:16px}
+#accT .tS{position:absolute;left:0;top:0;width:1200px;opacity:0;transition:opacity .35s ease;pointer-events:none}
+#accT .tS.on{opacity:1}
+#accT .tH{position:absolute;top:4px;width:150px;height:40px;border:0;background:none;cursor:pointer;border-radius:999px;padding:0}
 #acc .p{position:relative;height:460px;width:150px;border-radius:16px;overflow:hidden;cursor:pointer;flex:none;transition:width .55s cubic-bezier(.3,.7,.2,1)}
 #acc .p.on{width:868px;cursor:default}
 #acc .p img{position:absolute;left:0;top:0;height:460px}
@@ -270,7 +237,7 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=5)!important}
   </div>
 </div></section>
 
-<section class="sec white" id="s4" style="background:#f5f7ff;overflow:visible"><div class="stage" style="height:266px">
+<section class="sec white" id="s4" style="background:#f5f7ff;overflow:visible;padding-bottom:60px"><div class="stage" style="height:266px">
   <img class="plate" src="img/conv_head.webp" alt="">
   <div class="chipbg" style="left:360px;top:60px;width:156px"></div><div class="t" style="left:370px;top:66px;width:136px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">더 편리해진 기존 서비스</div>
 <div class="t" style="left:360px;top:112px;width:383px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:left;white-space:nowrap;color:#222222;">소통하고, 배우고, 기록하고!</div>
@@ -278,32 +245,18 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=5)!important}
 <div class="t" style="left:559px;top:162px;width:204px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:519px;width:284px;"><span class="g">더 편리해져요.</span></div>
 <div class="t" style="left:976px;top:182px;width:586px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:right;color:#585d72;">Feed · Campus · My Learning의 새로워진 기능을 만나보세요.</div>
 </div>
-<div id="accWrapH" style="display:block;position:relative;width:1200px;height:460px;margin:0 auto 60px">
+<div id="accWrapH" style="display:block;position:relative;width:1200px;height:460px;margin:0 auto">
   <div id="acc" style="left:0;top:0">
     <div class="p on"><img class="iOff" src="img/acc_feed_off.webp?v=3" alt=""><img class="iOn" src="img/acc_feed_on.webp?v=3" alt=""></div>
     <div class="p"><img class="iOff" src="img/acc_campus_off.webp?v=3" alt=""><img class="iOn" src="img/acc_campus_on.webp?v=3" alt=""></div>
     <div class="p"><img class="iOff" src="img/acc_ml_off.webp?v=3" alt=""><img class="iOn" src="img/acc_ml_on.webp?v=3" alt=""></div>
   </div>
 </div>
-<div id="acc2" style="display:none">
-  <div class="ai on">
-    <div class="aleft"><div class="aside"><div class="atl">Feed</div><div class="ads">언제 어디서든 동료들과 자유롭게 소통해 보세요!</div></div></div>
-    <div class="aright"><button class="aar" aria-label="Feed 펼치기"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M7 17.5 14 10.5l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="ab"><div class="acol"><div class="ahd"><div class="ahl">생각과 정보를 더욱 자유롭게 표현해요!</div></div><div class="acard"><div class="aimg"><img src="img/acc_feed1.webp?v=3" alt=""></div><div class="atx"><div class="ath">에디터 기능 추가</div><div class="atd">다양한 에디터 기능으로 피드 내용을 보기 좋게 구성하고,<br>나만의 개성을 담아 생각과 정보를 공유할 수 있어요.</div></div></div></div></div>
-    </div>
-  </div>
-  <div class="ai">
-    <div class="aleft"><div class="aside"><div class="atl">Campus</div><div class="ads">함께 나누며 성장하는 즐거움을 경험해 보세요!</div></div></div>
-    <div class="aright"><button class="aar" aria-label="Campus 펼치기"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M7 17.5 14 10.5l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="ab"><div class="acol"><div class="ahd"><div class="ahl">캠퍼스 운영도 원하는 방식으로!</div><div class="achip">캠퍼스 운영자용</div></div><div class="acard"><div class="aimg"><img src="img/acc_camp1.webp?v=4" alt=""></div><div class="atx"><div class="ath">피드 화면 설정</div><div class="atd">피드형·목록형·갤러리형으로 화면을 자유롭게 구성할 수 있어요.</div></div></div><div class="acard"><div class="aimg"><img src="img/acc_camp2.webp?v=4" alt=""></div><div class="atx"><div class="ath">자유로운 그룹 구성</div><div class="atd">그룹을 최대 3단계로 세분화하거나,<br>별도 분류 없이 간단하게 구성할 수 있어요.</div></div></div></div></div>
-    </div>
-  </div>
-  <div class="ai">
-    <div class="aleft"><div class="aside"><div class="atl">My Learning</div><div class="ads">나의 모든 학습 현황을 한눈에 확인해 보세요!</div></div></div>
-    <div class="aright"><button class="aar" aria-label="My Learning 펼치기"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M7 17.5 14 10.5l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="ab"><div class="acol"><div class="ahd"><div class="ahl">학습 현황부터 관심 자료까지 한곳에서!</div></div><div class="acard"><div class="aimg"><img src="img/acc_ml1.webp?v=5" alt=""></div><div class="atx"><div class="ath">학습목록 필터 강화</div><div class="atd">진행 상태를 복수로 선택하고, 수료 여부·제공처·학습 기간 등<br>다양한 조건으로 원하는 학습목록을 확인할 수 있어요.</div></div></div><div class="acard"><div class="aimg"><img src="img/acc_ml2.webp?v=5" alt=""></div><div class="atx"><div class="ath">나만의 보관함 신설</div><div class="atd">찜한 과정·콘텐츠·피드를 한곳에 모아두고, 필요할 때 언제든 다시 확인할 수 있어요.</div></div></div></div></div>
-    </div>
-  </div>
+<div id="accT" style="display:none;position:relative;width:1200px;height:466px;margin:0 auto;transition:height .45s cubic-bezier(.3,.7,.2,1)">
+  <img class="tS on" src="img/svc_tab0.webp?v=1" style="height:466px" alt="">
+  <img class="tS" src="img/svc_tab1.webp?v=1" style="height:574px" alt="">
+  <img class="tS" src="img/svc_tab2.webp?v=1" style="height:570px" alt="">
+  <button class="tH" style="left:375px" aria-label="Feed"></button><button class="tH" style="left:525px" aria-label="Campus"></button><button class="tH" style="left:675px" aria-label="My Learning"></button>
 </div>
 </section>
 
@@ -344,7 +297,7 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=5)!important}
   <b>GNB 스크롤 상태</b>
   <div class="row"><button id="mA" class="on" onclick="setMode('A')">A 메뉴만 캡슐</button><button id="mB" onclick="setMode('B')">B 전체 바</button></div>
   <b>기존 서비스</b>
-  <div class="row"><button id="accH" class="on" onclick="setAcc('H')">가로 아코디언</button><button id="accV" onclick="setAcc('V')">세로 (이전안)</button></div>
+  <div class="row"><button id="accH" class="on" onclick="setAcc('H')">가로 아코디언</button><button id="accT2" onclick="setAcc('T')">탭형</button></div>
   <b>탭·아코디언 자동 넘김 (6초)</b>
   <div class="row"><button id="aOn" class="on" onclick="setAuto(true)">켜기</button><button id="aOff" onclick="setAuto(false)">끄기</button></div>
 </div>
@@ -421,29 +374,12 @@ function watch(el,fn,th=.35){new IntersectionObserver(es=>fn(es[0].isIntersectin
 })();
 {const m=$('#fmModal');if(m)watch(m,v=>{if(v)reveal([m]);else hide([m]);},.5);}
 function setHero(m){document.body.classList.toggle('heroB',m==='B');$('#hA').classList.toggle('on',m==='A');$('#hB').classList.toggle('on',m==='B');}
-function setAcc(m){$('#accWrapH').style.display=m==='H'?'block':'none';$('#acc2').style.display=m==='V'?'block':'none';
-  $('#accV').classList.toggle('on',m==='V');$('#accH').classList.toggle('on',m==='H');}
-(()=>{const items=$$('#acc2 .ai');
-  const open=(it)=>{const b=it.querySelector('.ab');b.style.height=b.scrollHeight+'px';setTimeout(()=>{if(it.classList.contains('on'))b.style.height='auto';fit();},920);};
-  const close=(it)=>{it.querySelector('.aleft').style.height='';const b=it.querySelector('.ab');b.style.height=b.scrollHeight+'px';b.offsetHeight;b.style.height='0px';};
-  const fit=()=>items.forEach(it=>{const L=it.querySelector('.aleft');
-    if(!it.classList.contains('on')){L.style.height='';return;}
-    const imgs=it.querySelectorAll('.aimg'),last=imgs[imgs.length-1];
-    const Y=last.getBoundingClientRect().top-it.getBoundingClientRect().top;
-    L.style.height=(Y-20+it.querySelector('.aside').offsetHeight)+'px';});
-  addEventListener('resize',fit);
-  items.forEach(it=>{if(it.classList.contains('on'))it.querySelector('.ab').style.height='auto';
-    const go=()=>{if(it.classList.contains('on'))return;
-      const a0=it.getBoundingClientRect().top, tgt=(a0<90||a0>innerHeight*.6)?100:a0;
-      items.forEach(o=>{if(o.classList.contains('on')){o.classList.remove('on');close(o);}});
-      it.classList.add('on');open(it);
-      const t0=performance.now(),D=900,E=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
-      const step=now=>{const k=Math.min(1,(now-t0)/D),want=a0+(tgt-a0)*E(k),cur=it.getBoundingClientRect().top;
-        if(Math.abs(cur-want)>.5)window.scrollTo({top:scrollY+(cur-want),behavior:'instant'});
-        if(k<1)requestAnimationFrame(step);};
-      requestAnimationFrame(step);};
-    it.addEventListener('click',go);});
-  setTimeout(fit,50);addEventListener('load',fit);
+function setAcc(m){$('#accWrapH').style.display=m==='H'?'block':'none';$('#accT').style.display=m==='T'?'block':'none';
+  $('#accT2').classList.toggle('on',m==='T');$('#accH').classList.toggle('on',m==='H');}
+(()=>{const S=$$('#accT .tS'),H=$$('#accT .tH'),W=$('#accT'),hs=[466,574,570];
+  const c=controller({root:W,count:3,show:k=>{S.forEach((x,j)=>x.classList.toggle('on',j===k));W.style.height=hs[k]+'px';}});
+  H.forEach((h,k)=>h.addEventListener('click',()=>{ if(k!==c.cur) c.go(k); }));
+  watch(W,v=>c.setVisible(v),.35);
 })();
 
 window.setAuto=v=>{auto=v;aOn.classList.toggle('on',v);aOff.classList.toggle('on',!v);ctrls.forEach(c=>c.reset());};
