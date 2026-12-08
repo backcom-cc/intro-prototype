@@ -25,7 +25,9 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 .vid video{display:block;width:100%;height:100%;object-fit:cover}
 #heroVid{left:50%;margin-left:-360px;top:407.5px;width:720px;height:405px;z-index:3;box-shadow:0 4px 60px rgba(154,190,245,.6)}
 #heroVidSh{position:absolute;left:50%;margin-left:-284px;top:702px;width:567px;height:131px;z-index:2;pointer-events:none;background:linear-gradient(90deg,#adcfff 0%,#d4d6ff 79.3%,#ebbeff 100%);filter:blur(50px)}
-#heroBg,.bg2560{position:absolute;left:50%;top:0;width:2560px;height:611px;margin-left:-1280px;background:url(img/hero2560.webp) 0 0/2560px 100% no-repeat}
+#heroBg,.bg2560{position:absolute;left:50%;top:0;width:2560px;height:611px;margin-left:-1280px;background:url(img/hero2560.webp?v=4) 0 0/2560px 100% no-repeat}
+#heroBg{left:0;right:0;width:auto;margin-left:0;background-position:50% 0;background-size:2560px 611px;border-radius:0 0 40px 40px}
+body.heroB #heroBg{background-image:url(img/hero2560_b.webp);border-radius:0}
 .rwrap{position:absolute;left:40px;right:40px;top:60px;height:931px;border-radius:40px;background:#f8f9ff;overflow:hidden}
 .rwrap i{position:absolute;left:50%;top:503px;width:1393px;height:805px;margin-left:-696.5px;border-radius:50%;background:#93c3ff;filter:blur(200px)}
 #gnb{position:fixed;left:0;right:0;top:0;height:76px;z-index:50;pointer-events:none}
@@ -175,7 +177,7 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 
 <main>
 <div id="heroVidSh"></div><div class="vid" id="heroVid"><video src="media/cic40-forme-52s.mp4" autoplay muted loop playsinline preload="auto"></video></div>
-<section class="sec bleed" id="s0" style="height:611px;--bg:url(img/hero2560.webp)"><div id="heroBg"></div><div class="stage">
+<section class="sec bleed" id="s0" style="height:611px;--bg:url(img/hero2560.webp?v=4)"><div id="heroBg"></div><div class="stage">
   <img src="img/hero_title.webp?v=3" alt="Beyond Learning, Grow with AI" style="position:absolute;left:564px;top:138px;width:792px">
   <div class="t" style="left:564px;top:304px;width:794px;font-size:19px;line-height:26px;letter-spacing:-0.5px;font-weight:500;text-align:center;color:#585d72;">AI가 나를 이해하고, 필요한 학습을 먼저 찾아 제안합니다.</div>
 </div></section>
@@ -319,6 +321,8 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 
 <div id="panel">
   <button class="x" onclick="panel.classList.toggle('min')">–</button>
+  <b>히어로 비주얼</b>
+  <div class="row"><button id="hA" class="on" onclick="setHero('A')">A 배너 비주얼</button><button id="hB" onclick="setHero('B')">B 기존</button></div>
   <b>GNB 스크롤 상태</b>
   <div class="row"><button id="mA" class="on" onclick="setMode('A')">A 메뉴만 캡슐</button><button id="mB" onclick="setMode('B')">B 전체 바</button></div>
   <!-- 가로 아코디언 토글 (보관용, 숨김) -->
@@ -399,6 +403,7 @@ function watch(el,fn,th=.35){new IntersectionObserver(es=>fn(es[0].isIntersectin
   watch($('#acc'),v=>c.setVisible(v),.35);
 })();
 {const m=$('#fmModal');watch(m,v=>{if(v)reveal([m]);else hide([m]);},.5);}
+function setHero(m){document.body.classList.toggle('heroB',m==='B');$('#hA').classList.toggle('on',m==='A');$('#hB').classList.toggle('on',m==='B');}
 function setAcc(m){$('#accWrapH').style.display=m==='H'?'block':'none';$('#acc2').style.display=m==='V'?'block':'none';
   $('#accV').classList.toggle('on',m==='V');$('#accH').classList.toggle('on',m==='H');}
 (()=>{const items=$$('#acc2 .ai');
