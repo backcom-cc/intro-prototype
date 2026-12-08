@@ -245,14 +245,14 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=6)!important}
 <div class="t" style="left:559px;top:162px;width:204px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:519px;width:284px;"><span class="g">더 편리해져요.</span></div>
 <div class="t" style="left:976px;top:182px;width:586px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:right;color:#585d72;">Feed · Campus · My Learning의 새로워진 기능을 만나보세요.</div>
 </div>
-<div id="accWrapH" style="display:block;position:relative;width:1200px;height:460px;margin:0 auto">
+<div id="accWrapH" style="display:none;position:relative;width:1200px;height:460px;margin:0 auto">
   <div id="acc" style="left:0;top:0">
     <div class="p on"><img class="iOff" src="img/acc_feed_off.webp?v=3" alt=""><img class="iOn" src="img/acc_feed_on.webp?v=3" alt=""></div>
     <div class="p"><img class="iOff" src="img/acc_campus_off.webp?v=3" alt=""><img class="iOn" src="img/acc_campus_on.webp?v=3" alt=""></div>
     <div class="p"><img class="iOff" src="img/acc_ml_off.webp?v=3" alt=""><img class="iOn" src="img/acc_ml_on.webp?v=3" alt=""></div>
   </div>
 </div>
-<div id="accT" style="display:none;position:relative;width:1200px;height:466px;margin:0 auto;transition:height .45s cubic-bezier(.3,.7,.2,1)">
+<div id="accT" style="display:block;position:relative;width:1200px;height:466px;margin:0 auto;transition:height .45s cubic-bezier(.3,.7,.2,1)">
   <img class="tS on" src="img/svc_tab0.webp?v=2" style="height:466px" alt="">
   <img class="tS" src="img/svc_tab1.webp?v=2" style="height:574px" alt="">
   <img class="tS" src="img/svc_tab2.webp?v=2" style="height:570px" alt="">
@@ -297,7 +297,7 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=6)!important}
   <b>GNB 스크롤 상태</b>
   <div class="row"><button id="mA" class="on" onclick="setMode('A')">A 메뉴만 캡슐</button><button id="mB" onclick="setMode('B')">B 전체 바</button></div>
   <b>기존 서비스</b>
-  <div class="row"><button id="accH" class="on" onclick="setAcc('H')">가로 아코디언</button><button id="accT2" onclick="setAcc('T')">탭형</button></div>
+  <div class="row"><button id="accT2" class="on" onclick="setAcc('T')">탭형</button><button id="accH" onclick="setAcc('H')">가로 아코디언</button></div>
   <b>탭·아코디언 자동 넘김 (6초)</b>
   <div class="row"><button id="aOn" class="on" onclick="setAuto(true)">켜기</button><button id="aOff" onclick="setAuto(false)">끄기</button></div>
 </div>
