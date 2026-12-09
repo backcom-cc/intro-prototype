@@ -32,7 +32,7 @@ body.heroB #heroBg{background-image:url(img/hero2560_b.webp?v=2)}
 body.heroB #footBg{background-image:url(img/footer2560_b.webp?v=6)}
 body.heroB #s0{--bg:url(img/hero2560_b.webp?v=2)!important}
 body.heroB #s6{--bg:url(img/footer2560_b.webp?v=6)!important}
-.rwrap{position:absolute;left:40px;right:40px;top:60px;height:931px;border-radius:40px;background:#f8f9ff;overflow:hidden}
+.rwrap{position:absolute;left:40px;right:40px;top:60px;height:1011px;border-radius:40px;background:#f8f9ff;overflow:hidden}
 .rwrap i{position:absolute;left:50%;top:503px;width:1393px;height:805px;margin-left:-696.5px;border-radius:50%;background:#93c3ff;filter:blur(200px)}
 #gnb{position:fixed;left:0;right:0;top:0;height:76px;z-index:50;pointer-events:none}
 #gnb .bar{position:relative;max-width:1920px;margin:0 auto;height:76px;display:flex;align-items:center;padding:0 40px;pointer-events:auto;
@@ -82,12 +82,7 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=6)!important}
 .atab .lb{position:absolute;left:0;top:21px;font-size:19px;line-height:26px;letter-spacing:-.5px;font-weight:500;color:#222}
 .atab.on .lb{font-weight:700}
 .aicard{position:absolute;left:360px;top:431px;width:1200px;height:500px;border-radius:20px;overflow:hidden}
-.vlink{position:absolute;right:360px;height:24px;display:none;align-items:center;gap:6px;border:0;background:none;padding:0;cursor:pointer;font:600 15px/24px Pretendard,sans-serif;letter-spacing:-.4px;color:#222}
-.vlink i{width:20px;height:20px;border-radius:50%;background:#222;display:grid;place-items:center;transition:transform .25s}
-.vlink:hover i{transform:scale(1.1)}
-body.vbTop #vlTop,body.vbBot #vlBot{display:flex}
-body.vbTop #moreBtn,body.vbBot #moreBtn{display:none}
-.morebtn{position:absolute;left:392px;top:851px;width:184px;height:48px;border-radius:100px;background:#fff;box-shadow:0 4px 24px rgba(90,100,152,.25)}
+.morebtn{position:absolute;left:868px;top:963px;width:184px;height:48px;border-radius:100px;background:#fff;box-shadow:0 4px 24px rgba(90,100,152,.25)}
 .morebtn span{position:absolute;left:20px;top:12px;font-size:17px;line-height:24px;font-weight:600;letter-spacing:-.5px}
 .morebtn i{position:absolute;left:144px;top:8px;width:32px;height:32px;border-radius:50%;background:#222;display:grid;place-items:center;transition:transform .25s}
 .morebtn:hover i{transform:translateX(3px)}
@@ -143,7 +138,7 @@ body.vbTop #moreBtn,body.vbBot #moreBtn{display:none}
 #panel.min::before{content:'테스트 옵션'}
 </style>
 </head>
-<body class="heroB vbTop">
+<body class="heroB">
 
 <header id="gnb">
   <div class="bar">
@@ -192,7 +187,7 @@ body.vbTop #moreBtn,body.vbBot #moreBtn{display:none}
 <div class="t" style="left:627px;top:1457px;width:108px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">내 마음대로 배치</div>
 </div></section>
 
-<section class="sec white" id="s2" style="height:991px"><div class="rwrap"><i></i></div><div class="stage">
+<section class="sec white" id="s2" style="height:1071px"><div class="rwrap"><i></i></div><div class="stage">
   <img class="plate" src="img/aio_fg.webp" alt="">
   <div class="chipbg" style="left:360px;top:120px;width:91px"></div><div class="t" style="left:370px;top:126px;width:71px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">AI 통합 검색</div>
 <div class="t" style="left:360px;top:172px;width:606px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:left;white-space:nowrap;color:#222222;">말하듯 물어보면, 답부터 학습까지 찾아줘요!</div>
@@ -214,8 +209,6 @@ body.vbTop #moreBtn,body.vbBot #moreBtn{display:none}
       <img src="img/ai_table2.webp" style="left:0;top:0;width:810px" alt="">
     </div>
   </div>
-  <button class="vlink" id="vlTop" style="top:278px"><i><svg width="8" height="9" viewBox="0 0 8 9"><path d="M1 .8v7.4L7.2 4.5z" fill="#fff"/></svg></i>소개 영상 보기</button>
-  <button class="vlink" id="vlBot" style="top:947px"><i><svg width="8" height="9" viewBox="0 0 8 9"><path d="M1 .8v7.4L7.2 4.5z" fill="#fff"/></svg></i>소개 영상 보기</button>
   <button class="morebtn lay" data-d="1300" id="moreBtn"><span>소개 영상 보기</span><i><svg width="17" height="17" viewBox="0 0 17 17"><path d="M4 8.5h9M9.5 4.5l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
 </div></section>
 
@@ -307,8 +300,6 @@ body.vbTop #moreBtn,body.vbBot #moreBtn{display:none}
 
 <div id="panel">
   <button class="x" onclick="panel.classList.toggle('min')">–</button>
-  <b>AI Overview 영상 버튼</b>
-  <div class="row"><button id="vb0" onclick="setVb('')">현재</button><button id="vbT" class="on" onclick="setVb('Top')">상단</button><button id="vbB" onclick="setVb('Bot')">하단</button></div>
   <b>기존 서비스</b>
   <div class="row"><button id="accT2" class="on" onclick="setAcc('T')">탭형</button><button id="accH" onclick="setAcc('H')">가로 아코디언</button></div>
 </div>
@@ -332,7 +323,6 @@ addEventListener('scroll',onScroll,{passive:true}); links.forEach(l=>l.addEventL
 document.fonts.ready.then(()=>{placeCap();onScroll();});
 window.setMode=m=>{gnb.classList.toggle('modeB',m==='B');mA.classList.toggle('on',m==='A');mB.classList.toggle('on',m==='B');setTimeout(placeCap,30);};
 const panel=$('#panel');
-window.setVb=m=>{document.body.classList.remove('vbTop','vbBot');if(m)document.body.classList.add('vb'+m);vb0.classList.toggle('on',!m);vbT.classList.toggle('on',m==='Top');vbB.classList.toggle('on',m==='Bot');};
 /* language */
 const lang=$('#lang');
 $('#langSel').addEventListener('click',e=>{e.stopPropagation();lang.classList.toggle('open');});
@@ -362,12 +352,12 @@ function controller({root,count,show,progress,hoverPause=true}){
 function watch(el,fn,th=.35){new IntersectionObserver(es=>fn(es[0].isIntersecting),{threshold:th}).observe(el);}
 
 /* AI overview */
-(()=>{const tabs=$$('.atab'), layers=$$('#aiCard .lay').concat([$('#moreBtn')]); let shown=false;
+(()=>{const tabs=$$('.atab'), layers=$$('#aiCard .lay'); let shown=false;
   const c=controller({root:$('#s2 .stage'),count:3,hoverPause:false,
     show:k=>{tabs.forEach((t,j)=>{t.classList.toggle('on',j===k);t.querySelector('i').style.width='0';}); replay(layers);},
     progress:(k,p)=>{tabs[k].querySelector('i').style.width=(p*100)+'%';}});
   tabs.forEach((t,k)=>t.addEventListener('click',()=>{ if(k!==c.cur) c.go(k); else c.reset(); }));
-  watch($('#aiCard'),v=>{c.setVisible(v); if(v&&!shown){shown=true;reveal(layers);}},.3);
+  watch($('#aiCard'),v=>{c.setVisible(v); if(v&&!shown){shown=true;reveal(layers.concat([$('#moreBtn')]));}},.3);
 })();
 
 /* Learning */
