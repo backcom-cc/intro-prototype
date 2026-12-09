@@ -82,17 +82,15 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=8)!important}
 .atab .lb{position:absolute;left:0;top:21px;font-size:19px;line-height:26px;letter-spacing:-.5px;font-weight:500;color:#222}
 .atab.on .lb{font-weight:700}
 .aicard{position:absolute;left:360px;top:431px;width:1200px;height:500px;border-radius:20px;overflow:hidden}
-.morebtn{position:absolute;left:392px;top:851px;width:184px;height:48px;border-radius:100px;background:#fff;box-shadow:0 4px 24px rgba(90,100,152,.25)}
-.morebtn{background:transparent!important;box-shadow:none!important}
-.morebtn::before{content:"";position:absolute;inset:0;border-radius:100px;background:#fff;box-shadow:0 4px 24px rgba(90,100,152,.25)}
-.morebtn .tx{position:absolute;left:20px;top:12px;height:24px;overflow:hidden}
-.morebtn .tx span{display:block;font-size:17px;line-height:24px;font-weight:600;letter-spacing:-.5px;white-space:nowrap;transition:transform .45s cubic-bezier(.65,0,.35,1)}
-.morebtn:hover .tx span{transform:translateY(-24px)}
-.morebtn i{position:absolute;left:144px;top:8px;width:32px;height:32px;border-radius:50%;background:#222;overflow:hidden}
+.morebtn{position:absolute;left:392px;top:851px;width:184px;height:48px;border-radius:100px;background:transparent;padding:0;border:0;cursor:pointer}
+.morebtn::before{content:"";position:absolute;inset:0;border-radius:100px;background:#fff;border:1px solid #dedede;box-shadow:0 4px 24px rgba(90,101,152,.25)}
+.morebtn .tx{position:absolute;left:20px;top:12px;font-size:17px;line-height:24px;font-weight:600;letter-spacing:-.5px;white-space:nowrap;color:#222}
+.morebtn i{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:50%;background:#222;overflow:hidden}
 .morebtn i svg{position:absolute;left:7.5px;top:7.5px;transition:transform .45s cubic-bezier(.65,0,.35,1)}
 .morebtn i svg+svg{transform:translateX(-32px)}
 .morebtn:hover i svg{transform:translateX(32px)}
 .morebtn:hover i svg+svg{transform:translateX(0)}
+#ctaBtn{left:1304px;top:675px;width:180px}
 
 /* ---------- learning tabs ---------- */
 #lnWrap{position:absolute;left:360px;top:266px;width:364px;height:580px}
@@ -130,7 +128,6 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=8)!important}
 #acc .p.on .iOff{opacity:0;transition:opacity .2s ease 0s}
 
 /* global CTA button hover */
-.ctaHit{position:absolute;left:1324px;top:675px;width:160px;height:48px;border-radius:100px;cursor:pointer}
 
 /* ---------- test panel ---------- */
 #panel{position:fixed;right:16px;bottom:16px;z-index:99;background:rgba(20,22,30,.86);color:#fff;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.4;width:300px;backdrop-filter:blur(8px)}
@@ -216,7 +213,7 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=8)!important}
       <img src="img/ai_table2.webp" style="left:0;top:0;width:810px" alt="">
     </div>
   </div>
-  <button class="morebtn lay" data-d="1300" id="moreBtn"><span class="tx"><span>소개 영상 보기</span><span>소개 영상 보기</span></span><i><svg width="17" height="17" viewBox="0 0 17 17"><path d="M4 8.5h9M9.5 4.5l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg width="17" height="17" viewBox="0 0 17 17"><path d="M4 8.5h9M9.5 4.5l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+  <button class="morebtn lay" data-d="1300" id="moreBtn"><span class="tx">소개 영상 보기</span><i><svg width="17" height="17" viewBox="0 0 17 17"><path d="M3 8.5h12M11 3.5l5 5-5 5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg width="17" height="17" viewBox="0 0 17 17"><path d="M3 8.5h12M11 3.5l5 5-5 5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
 </div></section>
 
 <section class="sec white" id="s3" style="height:906px"><div class="stage">
@@ -290,7 +287,7 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=8)!important}
 <div class="t" style="left:436px;top:666px;width:465px;font-size:17px;line-height:20px;letter-spacing:0.17px;font-weight:600;text-align:left;opacity:0.7;color:#ffffff;">Start Your Learning with CiC</div>
 <div class="t" style="left:436px;top:696px;width:465px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;text-align:left;color:#ffffff;">새로운 CiC에서 나만의 배움을 시작하세요.</div>
 <div class="t" style="left:1344px;top:687px;width:90px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:600;text-align:left;white-space:nowrap;color:#222222;">학습 시작하기</div>
-  <div class="ctaHit" title="학습 시작하기"></div>
+  <button class="morebtn" id="ctaBtn"><span class="tx">학습 시작하기</span><i><svg width="17" height="17" viewBox="0 0 17 17"><path d="M3 8.5h12M11 3.5l5 5-5 5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg width="17" height="17" viewBox="0 0 17 17"><path d="M3 8.5h12M11 3.5l5 5-5 5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
 </div></section>
 
 </main>
