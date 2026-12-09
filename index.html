@@ -69,7 +69,8 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=8)!important}
 #lang li.on{display:none}
 
 /* ---------- reveal layers ---------- */
-.chipbg{position:absolute;height:32px;border-radius:8px;background:#e9edff}
+.chipbg{position:absolute;height:32px;box-sizing:border-box;border-radius:50px;border:1px solid #5b6cf0;background:transparent}
+.chipbg.tag{border:0;border-radius:8px}
 .lay{position:absolute;opacity:0;transform:translateY(16px);transition:opacity .2s ease,transform .2s ease}
 .lay.in{opacity:1;transform:none;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .lay img{display:block;position:absolute}
@@ -175,11 +176,10 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=8)!important}
 </div></section>
 
 <section class="sec white" id="s1" style="height:1570px"><div class="stage">
-  <img class="plate" src="img/forme3.webp?v=1" alt="">
-<div class="t" style="left:370px;top:278px;width:71px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">AI 개인화 홈</div>
-<div class="t" style="left:360px;top:324px;width:343px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:left;white-space:nowrap;color:#222222;">학습도 이제 나에게 맞춤!</div>
-<div class="t" style="left:320px;top:374px;width:395px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;color:#222222;">AI로 달라지는 학습 홈,</div>
-<div class="t" style="left:640px;top:374px;width:193px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;"><span class="g">For Me</span></div>
+  <img class="plate" src="img/forme3.webp?v=2" alt="">
+<div class="chipbg" style="left:360px;top:272px;width:91px"></div><div class="t" style="left:370px;top:278px;width:71px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">AI 개인화 홈</div>
+<div class="t" style="left:360px;top:324px;width:663px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:left;white-space:nowrap;color:#222222;">학습도 이제 나에게 맞춤! AI로 달라지는 학습 홈,</div>
+<div class="t" style="left:360px;top:374px;width:113px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:left;white-space:nowrap;"><span class="g">For Me</span></div>
 <div class="t" style="left:976px;top:394px;width:584px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:right;color:#585d72;">AI가 학습자 프로파일을 분석해, 나에게 맞춰 달라지는 학습 경험을 제공해요.</div>
 <div class="t" style="left:360px;top:545px;width:560px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;text-align:left;color:#222222;">단 1분 Survey로<br>나에게 꼭 맞는 학습 홈이 완성</div>
 <div class="t" style="left:360px;top:641px;width:560px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">나의 직군·직무와 관심사를 알려주세요. <br>AI가 나에게 필요한 학습을 추천해 맞춤 학습 홈을 완성해요.</div>
@@ -282,17 +282,17 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=8)!important}
 </section>
 
 <section class="sec white" id="s5" style="height:829px"><div class="stage">
-  <img class="plate" src="img/global2.webp?v=1" alt="">
-<div class="t" style="left:370px;top:66px;width:86px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">13개 언어 지원</div>
+  <img class="plate" src="img/global2.webp?v=2" alt="">
+<div class="chipbg" style="left:360px;top:60px;width:106px"></div><div class="t" style="left:370px;top:66px;width:86px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">13개 언어 지원</div>
 <div class="t" style="left:320px;top:112px;width:384px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;"><span class="g">국내를 넘어 글로벌</span><span style="color:#222222;">로,</span></div>
 <div class="t" style="left:320px;top:162px;width:415px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;color:#222222;">배움의 범위가 넓어져요!</div>
 <div class="t" style="left:976px;top:158px;width:584px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:right;color:#585d72;">다양한 언어 지원을 통해 <br>더 많은 임직원이 편리하게 학습할 수 있어요.</div>
 <div class="t" style="left:960px;top:293px;width:503px;font-size:23px;line-height:30px;letter-spacing:-0.7px;font-weight:700;text-align:left;color:#222222;">지원 언어 확대</div>
 <div class="t" style="left:960px;top:341px;width:503px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">기존 4개 언어에서 13개 언어로 확대되어 <br>나에게 익숙한 언어로 학습할 수 있어요.</div>
-<div class="chipbg" style="left:1483px;top:293px;width:77px;background:#e4f4f3"></div><div class="t" style="left:1493px;top:299px;width:57px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#23b7a5;">13개 언어</div>
+<div class="chipbg tag" style="left:1483px;top:293px;width:77px;background:#e4f4f3"></div><div class="t" style="left:1493px;top:299px;width:57px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#23b7a5;">13개 언어</div>
 <div class="t" style="left:960px;top:446px;width:489px;font-size:23px;line-height:30px;letter-spacing:-0.7px;font-weight:700;text-align:left;color:#222222;">자막 · 실시간 번역 품질 향상</div>
 <div class="t" style="left:960px;top:494px;width:489px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">영상 자막과 실시간 번역 품질을 높여 <br>글로벌 임직원 간 원활한 소통을 지원해요.</div>
-<div class="chipbg" style="left:1469px;top:446px;width:91px;background:#e4f4f3"></div><div class="t" style="left:1479px;top:452px;width:71px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#23b7a5;">번역 품질 ↑</div>
+<div class="chipbg tag" style="left:1469px;top:446px;width:91px;background:#e4f4f3"></div><div class="t" style="left:1479px;top:452px;width:71px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#23b7a5;">번역 품질 ↑</div>
 <div class="t" style="left:436px;top:666px;width:465px;font-size:17px;line-height:20px;letter-spacing:0.17px;font-weight:600;text-align:left;opacity:0.7;color:#ffffff;">Start Your Learning with CiC</div>
 <div class="t" style="left:436px;top:696px;width:465px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;text-align:left;color:#ffffff;">새로운 CiC에서 나만의 배움을 시작하세요.</div>
 <div class="t" style="left:1344px;top:687px;width:90px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:600;text-align:left;white-space:nowrap;color:#222222;">학습 시작하기</div>
