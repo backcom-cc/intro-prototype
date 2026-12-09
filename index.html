@@ -82,6 +82,11 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=6)!important}
 .atab .lb{position:absolute;left:0;top:21px;font-size:19px;line-height:26px;letter-spacing:-.5px;font-weight:500;color:#222}
 .atab.on .lb{font-weight:700}
 .aicard{position:absolute;left:360px;top:431px;width:1200px;height:500px;border-radius:20px;overflow:hidden}
+.vlink{position:absolute;right:360px;height:24px;display:none;align-items:center;gap:6px;border:0;background:none;padding:0;cursor:pointer;font:600 15px/24px Pretendard,sans-serif;letter-spacing:-.4px;color:#222}
+.vlink i{width:20px;height:20px;border-radius:50%;background:#222;display:grid;place-items:center;transition:transform .25s}
+.vlink:hover i{transform:scale(1.1)}
+body.vbTop #vlTop,body.vbBot #vlBot{display:flex}
+body.vbTop #moreBtn,body.vbBot #moreBtn{display:none}
 .morebtn{position:absolute;left:392px;top:851px;width:184px;height:48px;border-radius:100px;background:#fff;box-shadow:0 4px 24px rgba(90,100,152,.25)}
 .morebtn span{position:absolute;left:20px;top:12px;font-size:17px;line-height:24px;font-weight:600;letter-spacing:-.5px}
 .morebtn i{position:absolute;left:144px;top:8px;width:32px;height:32px;border-radius:50%;background:#222;display:grid;place-items:center;transition:transform .25s}
@@ -138,7 +143,7 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=6)!important}
 #panel.min::before{content:'테스트 옵션'}
 </style>
 </head>
-<body class="heroB">
+<body class="heroB vbTop">
 
 <header id="gnb">
   <div class="bar">
@@ -209,6 +214,8 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=6)!important}
       <img src="img/ai_table2.webp" style="left:0;top:0;width:810px" alt="">
     </div>
   </div>
+  <button class="vlink" id="vlTop" style="top:278px"><i><svg width="8" height="9" viewBox="0 0 8 9"><path d="M1 .8v7.4L7.2 4.5z" fill="#fff"/></svg></i>소개 영상 보기</button>
+  <button class="vlink" id="vlBot" style="top:947px"><i><svg width="8" height="9" viewBox="0 0 8 9"><path d="M1 .8v7.4L7.2 4.5z" fill="#fff"/></svg></i>소개 영상 보기</button>
   <button class="morebtn lay" data-d="1300" id="moreBtn"><span>소개 영상 보기</span><i><svg width="17" height="17" viewBox="0 0 17 17"><path d="M4 8.5h9M9.5 4.5l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
 </div></section>
 
@@ -300,6 +307,8 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=6)!important}
 
 <div id="panel">
   <button class="x" onclick="panel.classList.toggle('min')">–</button>
+  <b>AI Overview 영상 버튼</b>
+  <div class="row"><button id="vb0" onclick="setVb('')">현재</button><button id="vbT" class="on" onclick="setVb('Top')">상단</button><button id="vbB" onclick="setVb('Bot')">하단</button></div>
   <b>기존 서비스</b>
   <div class="row"><button id="accT2" class="on" onclick="setAcc('T')">탭형</button><button id="accH" onclick="setAcc('H')">가로 아코디언</button></div>
 </div>
@@ -323,6 +332,7 @@ addEventListener('scroll',onScroll,{passive:true}); links.forEach(l=>l.addEventL
 document.fonts.ready.then(()=>{placeCap();onScroll();});
 window.setMode=m=>{gnb.classList.toggle('modeB',m==='B');mA.classList.toggle('on',m==='A');mB.classList.toggle('on',m==='B');setTimeout(placeCap,30);};
 const panel=$('#panel');
+window.setVb=m=>{document.body.classList.remove('vbTop','vbBot');if(m)document.body.classList.add('vb'+m);vb0.classList.toggle('on',!m);vbT.classList.toggle('on',m==='Top');vbB.classList.toggle('on',m==='Bot');};
 /* language */
 const lang=$('#lang');
 $('#langSel').addEventListener('click',e=>{e.stopPropagation();lang.classList.toggle('open');});
