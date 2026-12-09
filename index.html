@@ -130,6 +130,14 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=8)!important}
 /* global CTA button hover */
 
 /* ---------- test panel ---------- */
+#vpop{position:fixed;inset:0;z-index:200;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#vpop.on{opacity:1;visibility:visible}
+#vpop .dim{position:absolute;inset:0;background:rgba(34,34,34,.2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer}
+#vpop .box{position:relative;width:800px;height:450px;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 4px 60px rgba(117,160,226,.6);transform:translateY(12px) scale(.98);transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+#vpop.on .box{transform:none}
+#vpop video{display:block;width:100%;height:100%;object-fit:cover}
+#vpop .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:rgba(34,34,34,.5);border:0;cursor:pointer;display:grid;place-items:center;z-index:2}
+#vpop .x:hover{background:rgba(34,34,34,.7)}
 #panel{position:fixed;right:16px;bottom:16px;z-index:99;background:rgba(20,22,30,.86);color:#fff;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.4;width:300px;backdrop-filter:blur(8px)}
 #panel b{display:block;font-size:12px;opacity:.6;font-weight:500;margin:8px 0 6px}
 #panel b:first-of-type{margin-top:0}
@@ -302,6 +310,7 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=8)!important}
 <div class="t" style="left:1084px;top:300px;width:232px;font-size:13px;line-height:18px;letter-spacing:-0.4px;font-weight:300;text-align:right;white-space:nowrap;left:1004px;width:312px;color:#222222;">ⓒ Multicampus Co., Ltd. All rights reserved.</div>
 </div></section>
 
+<div id="vpop" aria-hidden="true"><div class="dim"></div><div class="box" role="dialog" aria-label="AI Overview 소개 영상"><video src="https://yeaji30son-cpu.github.io/cic-4.0--intro/media/cic40-aisearch.mp4" controls playsinline preload="none"></video><button class="x" aria-label="닫기"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1.5 1.5l11 11M12.5 1.5l-11 11" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div>
 <div id="panel">
   <button class="x" onclick="panel.classList.toggle('min')">–</button>
   <b>기존 서비스</b>
@@ -390,6 +399,15 @@ function setAcc(m){$('#accWrapH').style.display=m==='H'?'block':'none';$('#accT'
 
 
 (function loop(now){ctrls.forEach(c=>c.tick(now));requestAnimationFrame(loop);})(performance.now());
+
+/* video popup */
+(()=>{const P=$('#vpop'),V=P.querySelector('video');
+  const open=()=>{P.classList.add('on');P.setAttribute('aria-hidden','false');try{V.currentTime=0;const pr=V.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}};
+  const close=()=>{P.classList.remove('on');P.setAttribute('aria-hidden','true');try{V.pause()}catch(e){}};
+  $('#moreBtn').addEventListener('click',open);
+  P.querySelector('.dim').addEventListener('click',close);P.querySelector('.x').addEventListener('click',close);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&P.classList.contains('on'))close();});
+})();
 </script>
 </body>
 </html>
