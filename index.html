@@ -83,9 +83,16 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=8)!important}
 .atab.on .lb{font-weight:700}
 .aicard{position:absolute;left:360px;top:431px;width:1200px;height:500px;border-radius:20px;overflow:hidden}
 .morebtn{position:absolute;left:392px;top:851px;width:184px;height:48px;border-radius:100px;background:#fff;box-shadow:0 4px 24px rgba(90,100,152,.25)}
-.morebtn span{position:absolute;left:20px;top:12px;font-size:17px;line-height:24px;font-weight:600;letter-spacing:-.5px}
-.morebtn i{position:absolute;left:144px;top:8px;width:32px;height:32px;border-radius:50%;background:#222;display:grid;place-items:center;transition:transform .25s}
-.morebtn:hover i{transform:translateX(3px)}
+.morebtn{transition:background .3s}
+.morebtn:hover{background:#f3f5ff}
+.morebtn .tx{position:absolute;left:20px;top:12px;height:24px;overflow:hidden}
+.morebtn .tx span{display:block;font-size:17px;line-height:24px;font-weight:600;letter-spacing:-.5px;white-space:nowrap;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.morebtn:hover .tx span{transform:translateY(-24px)}
+.morebtn i{position:absolute;left:144px;top:8px;width:32px;height:32px;border-radius:50%;background:#222;overflow:hidden}
+.morebtn i svg{position:absolute;left:7.5px;top:7.5px;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.morebtn i svg+svg{transform:translateX(-32px)}
+.morebtn:hover i svg{transform:translateX(32px)}
+.morebtn:hover i svg+svg{transform:translateX(0)}
 
 /* ---------- learning tabs ---------- */
 #lnWrap{position:absolute;left:360px;top:266px;width:364px;height:580px}
@@ -209,7 +216,7 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=8)!important}
       <img src="img/ai_table2.webp" style="left:0;top:0;width:810px" alt="">
     </div>
   </div>
-  <button class="morebtn lay" data-d="1300" id="moreBtn"><span>소개 영상 보기</span><i><svg width="17" height="17" viewBox="0 0 17 17"><path d="M4 8.5h9M9.5 4.5l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+  <button class="morebtn lay" data-d="1300" id="moreBtn"><span class="tx"><span>소개 영상 보기</span><span>소개 영상 보기</span></span><i><svg width="17" height="17" viewBox="0 0 17 17"><path d="M4 8.5h9M9.5 4.5l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg width="17" height="17" viewBox="0 0 17 17"><path d="M4 8.5h9M9.5 4.5l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
 </div></section>
 
 <section class="sec white" id="s3" style="height:906px"><div class="stage">
