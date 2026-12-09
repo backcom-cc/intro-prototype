@@ -37,7 +37,9 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=8)!important}
 #gnb{position:fixed;left:0;right:0;top:0;height:76px;z-index:50;pointer-events:none}
 #gnb .bar{position:relative;max-width:1920px;margin:0 auto;height:76px;display:flex;align-items:center;padding:0 40px;pointer-events:auto;
   border-radius:100px;transition:max-width .45s cubic-bezier(.2,.7,.2,1),height .45s,margin .45s,background .35s,box-shadow .35s,padding .45s}
-#gnb .logo{width:67px;height:50px;flex:none;display:block;cursor:pointer;transition:width .45s,height .45s}
+#gnb .logo{width:67px;height:50px;flex:none;display:block;cursor:pointer;transition:width .45s,height .45s,opacity .35s ease,transform .35s ease}
+#lang{transition:opacity .35s ease,transform .35s ease}
+#gnb.tuck .logo,#gnb.tuck #lang{opacity:0;transform:translateY(-14px);pointer-events:none}
 #gnb .menu{position:absolute;left:50%;top:6px;transform:translateX(-50%);height:64px;padding:8px 16px;border-radius:100px;display:flex;
   border:1px solid transparent;transition:background .35s,border-color .35s,box-shadow .35s,top .45s}
 #gnb .menu .cap{position:absolute;top:8px;height:48px;border-radius:999px;background:linear-gradient(90deg,#8abeff -16.5%,#579cff 39.4%,#aa99ff 114.7%);
@@ -329,13 +331,14 @@ body.heroB #s6{--bg:url(img/footer2560_b.webp?v=8)!important}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 /* ---------- GNB ---------- */
 const gnb=$('#gnb'), cap=$('#cap'), links=$$('#menu a'), secs=['#s1','#s2','#s3','#s4','#s5'].map(s=>$(s));
-let active=0;
+let active=0, lastY=0;
 function placeCap(){const a=links[active];cap.style.left=a.offsetLeft+'px';cap.style.width=a.offsetWidth+'px';}
 function setActive(i){if(i===active)return;active=i;links.forEach((l,j)=>l.classList.toggle('on',j===i));placeCap();}
 links[0].classList.add('on');
 links.forEach((l,i)=>l.addEventListener('click',e=>{e.preventDefault();scrollTo({top:secs[i].getBoundingClientRect().top+scrollY,behavior:'smooth'});}));
 function onScroll(){
   gnb.classList.toggle('scrolled',scrollY>40);
+  const dy=scrollY-lastY; if(scrollY<=40) gnb.classList.remove('tuck'); else if(dy>6&&scrollY>200) gnb.classList.add('tuck'); else if(dy<-6) gnb.classList.remove('tuck'); if(Math.abs(dy)>6||scrollY<=40) lastY=scrollY;
   let idx=0; secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=200)idx=i;}); setActive(idx);
   const under=document.elementsFromPoint(innerWidth/2,40).find(el=>el.classList&&el.classList.contains('sec'));
   gnb.classList.toggle('onwhite',!!(under&&under.classList.contains('white')));
