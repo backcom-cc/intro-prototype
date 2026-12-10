@@ -352,7 +352,7 @@ function replay(layers){ hide(layers); setTimeout(()=>reveal(layers),260); }
 
 /* ---------- auto-advance controller ---------- */
 let auto=true; const ctrls=[]; const DUR=6000;
-function controller({root,count,show,progress,hoverPause=true}){
+function controller({root,count,show,progress,hoverPause=false}){
   let cur=0,t0=performance.now(),paused=false,visible=false;
   if(hoverPause){root.addEventListener('mouseenter',()=>paused=true);
   root.addEventListener('mouseleave',()=>{paused=false;t0=performance.now()-(c.p||0)*DUR;});}
