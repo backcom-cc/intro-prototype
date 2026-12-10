@@ -132,8 +132,8 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 #vpop{position:fixed;inset:0;z-index:200;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 #vpop.on{opacity:1;visibility:visible}
 #vpop .dim{position:absolute;inset:0;background:rgba(34,34,34,.2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer}
-#vpop .box{position:relative;width:800px;height:450px;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 4px 60px rgba(117,160,226,.6);transform:translateY(12px) scale(.98);transition:transform .35s cubic-bezier(.3,.7,.2,1)}
-#vpop.on .box{transform:none}
+#vpop .box{position:relative;width:800px;height:450px;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 4px 60px rgba(117,160,226,.6);opacity:0;transform:translateY(40px);transition:opacity .2s,transform .2s}
+#vpop.on .box{opacity:1;transform:none;transition:opacity .45s ease .2s,transform .6s cubic-bezier(.2,.7,.2,1) .2s}
 #vpop video{display:block;width:100%;height:100%;object-fit:cover}
 #vpop .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:rgba(34,34,34,.5);border:0;cursor:pointer;display:grid;place-items:center;z-index:2}
 #vpop .x:hover{background:rgba(34,34,34,.7)}
@@ -406,8 +406,8 @@ function setAcc(m){$('#accWrapH').style.display=m==='H'?'block':'none';$('#accT'
 
 /* video popup */
 (()=>{const P=$('#vpop'),V=P.querySelector('video');
-  const open=()=>{P.classList.add('on');P.setAttribute('aria-hidden','false');try{V.currentTime=0;const pr=V.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}};
-  const close=()=>{P.classList.remove('on');P.setAttribute('aria-hidden','true');try{V.pause()}catch(e){}};
+  let pt;const open=()=>{P.classList.add('on');P.setAttribute('aria-hidden','false');try{V.currentTime=0}catch(e){} clearTimeout(pt);pt=setTimeout(()=>{try{const pr=V.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}},800);};
+  const close=()=>{clearTimeout(pt);P.classList.remove('on');P.setAttribute('aria-hidden','true');try{V.pause()}catch(e){}};
   $('#moreBtn').addEventListener('click',open);
   P.querySelector('.dim').addEventListener('click',close);P.querySelector('.x').addEventListener('click',close);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&P.classList.contains('on'))close();});
