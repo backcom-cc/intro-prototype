@@ -75,10 +75,10 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 .atab{position:absolute;top:326px;width:386.7px;height:73px;cursor:pointer}
 .atab::before{content:'';position:absolute;left:0;right:0;top:11px;height:72px;border-radius:12px;background:rgba(214,219,235,.5);opacity:0;transition:opacity .2s}
 .atab:not(.on):hover::before{opacity:1}
-.atab:not(.on):hover .lb{font-weight:700}
+.atab:not(.on):hover .lb{font-weight:700;left:16px}
 .atab .bar{position:absolute;left:0;top:0;right:0;height:3px;background:rgba(214,219,226,.5)}
 .atab .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#222}
-.atab .lb{position:absolute;left:16px;top:21px;font-size:19px;line-height:26px;letter-spacing:-.5px;font-weight:500;color:#222}
+.atab .lb{position:absolute;left:0;top:21px;transition:left .3s cubic-bezier(.3,.7,.2,1);font-size:19px;line-height:26px;letter-spacing:-.5px;font-weight:500;color:#222}
 .atab.on .lb{font-weight:700}
 .aicard{position:absolute;left:360px;top:431px;width:1200px;height:500px;border-radius:20px;overflow:hidden}
 .morebtn{position:absolute;left:392px;top:851px;width:184px;height:48px;border-radius:100px;background:transparent;padding:0;border:0;cursor:pointer;transition:transform .3s cubic-bezier(.3,.7,.2,1)}
