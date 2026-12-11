@@ -26,10 +26,13 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 #heroVid{left:50%;margin-left:-360px;top:407.5px;width:720px;height:405px;z-index:3;box-shadow:0 4px 60px rgba(154,190,245,.6)}
 #heroVidSh{position:absolute;left:50%;margin-left:-284px;top:702px;width:567px;height:131px;z-index:2;pointer-events:none;background:linear-gradient(90deg,#adcfff 0%,#d4d6ff 79.3%,#ebbeff 100%);filter:blur(50px)}
 #heroBg,.bg2560{position:absolute;left:50%;top:0;width:2560px;height:611px;margin-left:-1280px;background:url(img/hero2560_b.webp?v=2) 0 0/2560px 100% no-repeat}
-#heroBg{left:0;right:0;width:auto;margin-left:0;background-position:50% 0;background-size:2560px 611px}
+#heroBg{left:0;right:0;width:auto;height:480px;margin-left:0;background:url(img/hero2560_c.webp?v=1) 50% 0/1920px 480px no-repeat}
 #footBg{background-image:url(img/footer2560_b.webp?v=8)}
-.rwrap{position:absolute;left:40px;right:40px;top:60px;height:931px;border-radius:40px;background:#f8f9ff;overflow:hidden}
+.rwrap{position:absolute;left:40px;right:40px;top:60px;height:949px;border-radius:40px;background:#f8f9ff;overflow:hidden}
 .rwrap i{position:absolute;left:50%;top:503px;width:1393px;height:805px;margin-left:-696.5px;border-radius:50%;background:#93c3ff;filter:blur(200px)}
+.fmImg{position:absolute;width:600px;height:338px;border-radius:20px;display:block}
+.fmTags{position:absolute;display:flex;gap:10px}
+.fmTags span{height:32px;padding:4px 10px;border-radius:8px;background:rgba(214,219,226,.3);font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;color:#585d72;white-space:nowrap}
 #gnb{position:fixed;left:0;right:0;top:0;height:76px;z-index:50;pointer-events:none}
 #gnb .bar{position:relative;max-width:1920px;margin:0 auto;height:76px;display:flex;align-items:center;padding:0 40px;pointer-events:auto;
   border-radius:100px;transition:max-width .45s cubic-bezier(.2,.7,.2,1),height .45s,margin .45s,background .35s,box-shadow .35s,padding .45s}
@@ -72,14 +75,14 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 .bd{position:absolute}
 
 /* ---------- AI overview tabs ---------- */
-.atab{position:absolute;top:326px;width:386.7px;height:73px;cursor:pointer}
+.atab{position:absolute;top:366px;width:386.7px;height:73px;cursor:pointer}
 .atab:not(.on):hover .lb{font-weight:700;color:#222}
 .atab .bar{position:absolute;left:0;top:0;right:0;height:3px;background:rgba(214,219,226,.5)}
 .atab .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#222}
 .atab .lb{position:absolute;left:0;top:21px;font-size:19px;line-height:26px;letter-spacing:-.5px;font-weight:500;color:#222}
 .atab.on .lb{font-weight:700}
-.aicard{position:absolute;left:360px;top:431px;width:1200px;height:500px;border-radius:20px;overflow:hidden}
-.morebtn{position:absolute;left:392px;top:851px;width:184px;height:48px;border-radius:100px;background:transparent;padding:0;border:0;cursor:pointer;transition:transform .3s cubic-bezier(.3,.7,.2,1)}
+.aicard{position:absolute;left:360px;top:471px;width:1200px;height:500px;border-radius:20px;overflow:hidden}
+.morebtn{position:absolute;left:392px;top:901px;width:184px;height:48px;border-radius:100px;background:transparent;padding:0;border:0;cursor:pointer;transition:transform .3s cubic-bezier(.3,.7,.2,1)}
 .morebtn:hover{transform:translateY(-4px)}
 .morebtn:active{transform:translateY(0);transition-duration:.1s}
 .morebtn::before{content:"";position:absolute;inset:0;border-radius:100px;background:#fff;border:1px solid #dedede;box-shadow:0 4px 24px rgba(90,101,152,.25)}
@@ -93,18 +96,18 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 
 /* ---------- learning tabs ---------- */
 #lnWrap{position:absolute;left:360px;top:266px;width:364px;height:580px}
-#lnList{position:absolute;left:17px;top:36px;width:331px;display:flex;flex-direction:column;gap:12px}
-.ltab{width:331px;height:80px;border-radius:12px;padding:14px 16px;flex:none;transition:margin .45s cubic-bezier(.3,.7,.2,1),background .2s}
+#lnList{position:absolute;left:17px;top:36px;width:331px;display:flex;flex-direction:column;gap:20px}
+.ltab{width:331px;height:112px;border-radius:12px;padding:24px 16px;flex:none;transition:margin .45s cubic-bezier(.3,.7,.2,1),background .2s}
 .ltab b,.ltab span{display:block;transition:opacity .3s}
-.ltab b{font-size:19px;line-height:24px;letter-spacing:-.5px;font-weight:700;color:#222}
-.ltab span{margin-top:6px;font-size:17px;line-height:22px;letter-spacing:-.5px;font-weight:500;color:#585d72}
+.ltab b{font-size:23px;line-height:30px;letter-spacing:-.5px;font-weight:700;color:#222}
+.ltab span{margin-top:10px;font-size:17px;line-height:24px;letter-spacing:-.5px;font-weight:500;color:#585d72}
 .ltab:not(.on) b,.ltab:not(.on) span{opacity:.4}
 .ltab:not(.on):hover{background:rgba(237,239,242,.5)}
 .ltab:not(.on):hover b,.ltab:not(.on):hover span{opacity:1}
-.ltab.on{margin-bottom:152px;cursor:default}
+.ltab.on{cursor:default}
 #lnRail{position:absolute;left:0;top:0;width:1px;height:580px;background:linear-gradient(180deg,rgba(229,229,230,0) 0%,#e5e5e6 20%,#e5e5e6 80%,rgba(229,229,230,0) 100%)}
 #s3 .lnS{opacity:0;z-index:0;transition:opacity .5s ease}#s3 .lnS.prev{opacity:1;z-index:1;transition:none}#s3 .lnS.on{opacity:1;z-index:2}#s3 .lnL{z-index:3}
-#lnProg{position:absolute;left:0;top:36px;width:3px;height:80px;background:#222;transition:top .6s cubic-bezier(.65,0,.25,1)}
+#lnProg{position:absolute;left:0;top:36px;width:3px;height:112px;background:#222;transition:top .6s cubic-bezier(.65,0,.25,1)}
 
 /* ---------- vertical accordion ---------- */
 /* ---------- accordion (old) ---------- */
@@ -166,39 +169,32 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 </header>
 
 <main>
-<div id="heroVidSh"></div><div class="vid" id="heroVid"><video src="media/cic40-part1.mp4" autoplay muted loop playsinline controls preload="auto"></video></div>
-<section class="sec bleed" id="s0" style="height:611px;--bg:url(img/hero2560_b.webp?v=2)"><div id="heroBg"></div><div class="stage">
-  <img src="img/hero_title.webp?v=3" alt="Beyond Learning, Grow with AI" style="position:absolute;left:564px;top:138px;width:792px">
-  <div class="t" style="left:564px;top:304px;width:794px;font-size:19px;line-height:26px;letter-spacing:-0.5px;font-weight:500;text-align:center;color:#585d72;">AI가 나를 이해하고, 필요한 학습을 먼저 찾아 제안합니다.</div>
+<section class="sec bleed" id="s0" style="height:480px;--bg:url(img/hero2560_c.webp?v=1)"><div id="heroBg"></div><div class="stage">
+  <img src="img/hero_title.webp?v=3" alt="Beyond Learning, Grow with AI" style="position:absolute;left:564px;top:158px;width:792px">
+  <div class="t" style="left:564px;top:324px;width:794px;font-size:19px;line-height:26px;letter-spacing:-0.5px;font-weight:500;text-align:center;color:#585d72;">AI가 나를 이해하고, 필요한 학습을 먼저 찾아 제안합니다.</div>
 </div></section>
 
-<section class="sec white" id="s1" style="height:1570px"><div class="stage">
-  <img class="plate" src="img/forme3.webp?v=2" alt="">
-<div class="chipbg" style="left:360px;top:272px;width:91px"></div><div class="t" style="left:370px;top:278px;width:71px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">AI 개인화 홈</div>
-<div class="t" style="left:360px;top:324px;width:663px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:left;white-space:nowrap;color:#222222;">학습도 이제 나에게 맞춤! AI로 달라지는 학습 홈,</div>
-<div class="t" style="left:360px;top:374px;width:113px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:left;white-space:nowrap;"><span class="g">For Me</span></div>
-<div class="t" style="left:1055px;top:370px;width:505px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:right;color:#585d72;">AI가 학습자 프로파일을 분석해,<br>나에게 맞춰 달라지는 학습 경험을 제공해요.</div>
-<div class="t" style="left:360px;top:545px;width:560px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;text-align:left;color:#222222;">단 1분 Survey로<br>나에게 꼭 맞는 학습 홈이 완성</div>
-<div class="t" style="left:360px;top:641px;width:560px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">나의 직군·직무와 관심사를 알려주세요. <br>AI가 나에게 필요한 학습을 추천해 맞춤 학습 홈을 완성해요.</div>
-<div class="t" style="left:370px;top:723px;width:83px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">1분이면 완료</div>
-<div class="t" style="left:483px;top:723px;width:94px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">직군·직무 선택</div>
-<div class="t" style="left:607px;top:723px;width:93px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">관심 분야 설정</div>
-<div class="t" style="left:730px;top:723px;width:108px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">언제든 다시 설정</div>
-<div class="t" style="left:1000px;top:942px;width:560px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;text-align:left;color:#222222;">다양한 관점의 큐레이션</div>
-<div class="t" style="left:1000px;top:1002px;width:560px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">AI가 수강 이력·관심사·직무를 분석해<br>나에게 필요한 학습을 주제별로 추천해요.</div>
-<div class="t" style="left:1010px;top:1078px;width:90px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">검색이력 분석</div>
-<div class="t" style="left:1130px;top:1078px;width:90px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">학습이력 분석</div>
-<div class="t" style="left:1250px;top:1078px;width:108px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">관심사 맞춤 추천</div>
-<div class="t" style="left:1388px;top:1078px;width:93px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">직무 맞춤 추천</div>
-<div class="t" style="left:360px;top:1315px;width:560px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;text-align:left;color:#222222;">개인화 학습과 활동 지원</div>
-<div class="t" style="left:360px;top:1375px;width:560px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;color:#585d72;">자주 쓰는 메뉴와 캠퍼스를 바로가기로 구성해<br>나만의 학습 홈을 만들 수 있어요.</div>
-<div class="t" style="left:370px;top:1457px;width:93px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">자주 쓰는 메뉴</div>
-<div class="t" style="left:493px;top:1457px;width:104px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">즐겨찾는 캠퍼스</div>
-<div class="t" style="left:627px;top:1457px;width:108px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:left;white-space:nowrap;color:#585d72;">내 마음대로 배치</div>
+<section class="sec white" id="s1" style="height:1352px"><div class="stage">
+<div class="chipbg" style="left:360px;top:60px;width:91px"></div><div class="t" style="left:370px;top:66px;width:71px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">AI 개인화 홈</div>
+<div class="t" style="left:360px;top:112px;width:663px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:left;white-space:nowrap;color:#222222;">학습도 이제 나에게 맞춤! AI로 달라지는 학습 홈,</div>
+<div class="t" style="left:360px;top:162px;width:113px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:left;white-space:nowrap;"><span class="g">For Me</span></div>
+<div class="t" style="left:1055px;top:158px;width:505px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;text-align:right;color:#585d72;">AI가 학습자 프로파일을 분석해,<br>나에게 맞춰 달라지는 학습 경험을 제공해요.</div>
+<img class="fmImg" src="img/forme_img0.webp?v=1" alt="" style="left:960px;top:266px">
+<div class="t" style="left:360px;top:332px;width:540px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;color:#222;">단 1분 Survey로<br>나에게 꼭 맞는 학습 홈이 완성돼요.</div>
+<div class="t" style="left:360px;top:428px;width:540px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;color:#585d72;">나의 직군·직무와 관심사를 알려주세요.<br>AI가 나에게 필요한 학습을 추천해 맞춤 학습 홈을 완성해요.</div>
+<div class="fmTags" style="left:360px;top:506px"><span>1분이면 완료</span><span>직군·직무 선택</span><span>관심 분야 설정</span><span>언제든 다시 설정</span></div>
+<img class="fmImg" src="img/forme_img1.webp?v=1" alt="" style="left:360px;top:640px">
+<div class="t" style="left:1020px;top:727px;width:540px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;color:#222;">다양한 관점의 큐레이션</div>
+<div class="t" style="left:1020px;top:787px;width:540px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;color:#585d72;">AI가 수강 이력·관심사·직무를 분석해<br>나에게 필요한 학습을 주제별로 추천해요.</div>
+<div class="fmTags" style="left:1020px;top:859px"><span>검색이력 분석</span><span>학습이력 분석</span><span>관심사 맞춤 추천</span><span>직무 맞춤 추천</span></div>
+<img class="fmImg" src="img/forme_img2.webp?v=1" alt="" style="left:960px;top:1014px">
+<div class="t" style="left:360px;top:1098px;width:540px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;color:#222;">개인화 학습과 활동 지원</div>
+<div class="t" style="left:360px;top:1158px;width:540px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;color:#585d72;">자주 쓰는 메뉴와 캠퍼스를 바로가기로 구성해<br>나만의 학습 홈을 만들 수 있어요.</div>
+<div class="fmTags" style="left:360px;top:1236px"><span>자주 쓰는 메뉴</span><span>즐겨찾는 캠퍼스</span><span>내 마음대로 배치</span></div>
 </div></section>
 
-<section class="sec white" id="s2" style="height:991px"><div class="rwrap"><i></i></div><div class="stage">
-  <img class="plate" src="img/aio_fg.webp?v=2" alt="">
+<section class="sec white" id="s2" style="height:1009px"><div class="rwrap"><i></i></div><div class="stage">
+  <img class="plate" src="img/aio_fg.webp?v=2" alt="" style="top:40px">
   <div class="chipbg" style="left:360px;top:120px;width:91px"></div><div class="t" style="left:370px;top:126px;width:71px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:700;text-align:left;white-space:nowrap;color:#5b6cf0;">AI 통합 검색</div>
 <div class="t" style="left:360px;top:172px;width:606px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:left;white-space:nowrap;color:#222222;">말하듯 물어보면, 답부터 학습까지 찾아줘요!</div>
 <div class="t" style="left:360px;top:222px;width:200px;font-size:37px;line-height:44px;letter-spacing:-1.1px;font-weight:700;text-align:center;white-space:nowrap;left:320px;width:280px;"><span class="g">AI Overview</span></div>
@@ -275,8 +271,8 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
     <div class="p"><img class="iOff" src="img/acc_ml_off.webp?v=3" alt=""><img class="iOn" src="img/acc_ml_on.webp?v=3" alt=""></div>
   </div>
 </div>
-<div id="accT" style="display:block;position:relative;width:1200px;height:466px;margin:0 auto;transition:height .45s cubic-bezier(.3,.7,.2,1)">
-  <img class="tS on" src="img/svc_tab0.webp?v=4" style="height:466px" alt="">
+<div id="accT" style="display:block;position:relative;width:1200px;height:470px;margin:0 auto;transition:height .45s cubic-bezier(.3,.7,.2,1)">
+  <img class="tS on" src="img/svc_tab0.webp?v=5" style="height:476px;top:-6px" alt="">
   <img class="tS" src="img/svc_tab1.webp?v=4" style="height:578px" alt="">
   <img class="tS" src="img/svc_tab2.webp?v=3" style="height:574px" alt="">
   <div class="tCov"></div>
@@ -381,7 +377,7 @@ function watch(el,fn,th=.35){new IntersectionObserver(es=>fn(es[0].isIntersectin
 /* Learning */
 (()=>{const tabs=$$('.ltab'), prog=$('#lnProg'), scr=$$('#s3 .lnS'), L=$$('#s3 .lnL'); let shown=false, lt;
   const c=controller({root:$('#lnWrap'),count:4,
-    show:k=>{tabs.forEach((t,j)=>t.classList.toggle('on',j===k)); scr.forEach((s,j)=>{s.classList.toggle('prev',s.classList.contains('on')&&j!==k); s.classList.toggle('on',j===k);}); clearTimeout(scr.t); scr.t=setTimeout(()=>scr.forEach(s=>s.classList.remove('prev')),520); prog.style.top=(36+92*k)+'px'; hide(L); clearTimeout(lt); if(shown) lt=setTimeout(()=>reveal([L[k]]),260);}});
+    show:k=>{tabs.forEach((t,j)=>t.classList.toggle('on',j===k)); scr.forEach((s,j)=>{s.classList.toggle('prev',s.classList.contains('on')&&j!==k); s.classList.toggle('on',j===k);}); clearTimeout(scr.t); scr.t=setTimeout(()=>scr.forEach(s=>s.classList.remove('prev')),520); prog.style.top=(36+132*k)+'px'; hide(L); clearTimeout(lt); if(shown) lt=setTimeout(()=>reveal([L[k]]),260);}});
   tabs.forEach((t,k)=>t.addEventListener('click',()=>{ if(k!==c.cur) c.go(k); }));
   watch($('#lnWrap'),v=>{c.setVisible(v); if(v&&!shown){shown=true;reveal([L[c.cur||0]]);}},.3);
 })();
@@ -395,7 +391,7 @@ function watch(el,fn,th=.35){new IntersectionObserver(es=>fn(es[0].isIntersectin
 {const m=$('#fmModal');if(m)watch(m,v=>{if(v)reveal([m]);else hide([m]);},.5);}
 function setAcc(m){$('#accWrapH').style.display=m==='H'?'block':'none';$('#accT').style.display=m==='T'?'block':'none';
   $('#accT2').classList.toggle('on',m==='T');$('#accH').classList.toggle('on',m==='H');}
-(()=>{const S=$$('#accT .tS'),H=$$('#accT .tH'),W=$('#accT'),hs=[466,578,574];
+(()=>{const S=$$('#accT .tS'),H=$$('#accT .tH'),W=$('#accT'),hs=[470,578,574];
   const c=controller({root:W,count:3,show:k=>{S.forEach((x,j)=>x.classList.toggle('on',j===k));H.forEach((x,j)=>x.classList.toggle('on',j===k));$('#accT .tCap').style.transform='translateX('+(150*k)+'px)';W.style.height=hs[k]+'px';}});
   H.forEach((h,k)=>h.addEventListener('click',()=>{ if(k!==c.cur) c.go(k); }));
   watch(W,v=>c.setVisible(v),.35);
