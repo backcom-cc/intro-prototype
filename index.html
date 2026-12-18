@@ -158,6 +158,11 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 #heroRow button{padding:7px 4px;letter-spacing:-.3px}
 #mvRe{display:block;width:100%;margin-top:6px;padding:5px 0;border-radius:8px;font-size:12px;color:#fff;opacity:.75;text-align:center}
 #mvRe:hover{opacity:1}#mvRe:disabled{opacity:.3;pointer-events:none}
+
+/* English */
+html.en .ltab{height:auto;min-height:112px}
+html.en .t{word-break:normal}
+html.en .fmTags{flex-wrap:wrap;width:520px;row-gap:8px}
 </style>
 </head>
 <body>
@@ -351,7 +356,66 @@ const panel=$('#panel');
 /* language */
 const lang=$('#lang');
 $('#langSel').addEventListener('click',e=>{e.stopPropagation();lang.classList.toggle('open');});
-$$('#lang li').forEach(li=>li.addEventListener('click',()=>{$$('#lang li').forEach(x=>x.classList.remove('on'));li.classList.add('on');$('#langCur').textContent=li.textContent;lang.classList.remove('open');}));
+
+/* ---------- i18n (KO/EN) ---------- */
+const EN={"학습자료 전체보기": "Learning Catalog", "기존 서비스 개선": "Convenience", "글로벌 확장": "Global Learning", "AI가 나를 이해하고, 필요한 학습을 먼저 찾아 제안합니다.": "AI gets to know you and suggests the learning you need, before you even search.", "AI 개인화 홈": "AI-Personalized Home", "학습도 이제 나에게 맞춤! AI로 달라지는 학습 홈,": "Your learning home, now tailored by AI", "AI가 학습자 프로파일을 분석해, 나에게 맞춰 달라지는 학습 경험을 제공해요.": "AI analyzes your learner profile\nto deliver a learning experience that adapts to you.", "단 1분 Survey로 나에게 꼭 맞는 학습 홈이 완성돼요.": "One 1-minute survey is all it takes to set up your personalized learning home.", "나의 직군·직무와 관심사를 알려주세요. AI가 나에게 필요한 학습을 추천해 맞춤 학습 홈을 완성해요.": "Share your job group, job, and interests. AI recommends the learning you need.", "1분이면 완료": "Done in 1 minute", "직군·직무 선택": "Choose your job", "관심 분야 설정": "Set your interests", "언제든 다시 설정": "Update anytime", "다양한 관점의 큐레이션": "Curation from every angle", "AI가 수강 이력·관심사·직무를 분석해 나에게 필요한 학습을 주제별로 추천해요.": "AI analyzes your course history, interests, and job to recommend the learning you need, by topic.", "검색이력 분석": "Search History", "학습이력 분석": "Learning History", "관심사 맞춤 추천": "Your Interests", "직무 맞춤 추천": "Job-Based", "개인화 학습과 활동 지원": "Personalized learning and activities", "자주 쓰는 메뉴와 캠퍼스를 바로가기로 구성해 나만의 학습 홈을 만들 수 있어요.": "Add your most-used menus and Campuses as shortcuts to make your learning home your own.", "자주 쓰는 메뉴": "Most-used Menus", "즐겨찾는 캠퍼스": "Favorite Campuses", "내 마음대로 배치": "Arrange Your Way", "AI 통합 검색": "AI-Powered Search", "말하듯 물어보면, 답부터 학습까지 찾아줘요!": "Just ask. Get answers and learning.", "궁금한 내용을 자유롭게 질문하면, AI가 답변부터 관련 학습 콘텐츠까지 한 번에 추천해요.": "Ask about anything, and AI gives you an answer\nalong with related learning content, all in one place.", "자연어 기반 AI 통합 검색": "Natural-language AI search", "맞춤 답변과 학습을 함께 제안": "Tailored answers and learning", "자연스럽게 이어가는 검색·연관 질문": "Follow-up searches and related questions", "소개 영상 보기": "Watch Video", "탐색 기능 강화": "Smarter Browsing", "찾고 싶은 학습을 더 쉽고 빠르게 찾아요!": "Find what you need, faster.", "과정부터 콘텐츠까지 한곳에서 탐색하고, 원하는 조건으로 필요한 학습을 빠르게 찾아보세요.": "Browse courses and content in one place\nand use filters to quickly find what you need.", "모든 학습자료를 한곳에": "All learning in one place", "과정·콘텐츠·글로벌 콘텐츠 통합 탐색": "Browse courses, content, and global content", "원하는 조건으로 간편하게": "Filter your way", "다양한 필터를 조합해 필요한 학습 검색": "Combine filters to find what you need", "선택한 조건을 한눈에": "Your filters at a glance", "적용한 필터 확인 · 해제 · 초기화": "Review, remove, or clear applied filters", "클릭 없이 상세 정보까지": "Details without a click", "마우스를 올려 콘텐츠 주요 정보 미리 확인": "Hover over a card to preview key details", "더 편리해진 기존 서비스": "Enhanced Experience", "소통하고, 배우고, 기록하고!": "Connect, learn, and keep track!", "일상의 학습이": "Everyday learning", "더 편리해져요.": "made simple.", "Feed · Campus · My Learning의 새로워진 기능을 만나보세요.": "Discover what's new in Feed, Campus, and My Learning.", "13개 언어 지원": "13 Languages", "국내를 넘어 글로벌로,": "From local to global,", "배움의 범위가 넓어져요!": "learning that reaches further.", "다양한 언어 지원을 통해 더 많은 임직원이 편리하게 학습할 수 있어요.": "With support for more languages, more employees can learn with ease.", "지원 언어 확대": "More supported languages", "기존 4개 언어에서 13개 언어로 확대되어 나에게 익숙한 언어로 학습할 수 있어요.": "Language support expands from 4 to 13,\nso you can learn in the language you're most comfortable with.", "13개 언어": "13 languages", "자막 · 실시간 번역 품질 향상": "Better subtitles and live translation", "영상 자막과 실시간 번역 품질을 높여 글로벌 임직원 간 원활한 소통을 지원해요.": "Better video subtitles and real-time translation\nhelp employees worldwide communicate smoothly.", "번역 품질 ↑": "Translation quality ↑", "새로운 CiC에서 나만의 배움을 시작하세요.": "Start learning your way on the new CiC.", "학습 시작하기": "Start Learning", "모바일 APP에서 더 자주 편리하게 CiC를 만나보세요": "Take CiC with you\non the mobile app", "고객 센터": "Customer Center", "운영 시간 : 09:18~18:00 (12:00~13:00)": "Operating Hours : 09:00~18:00 (12:00~13:00)", "이용약관": "Terms and Conditions", "개인정보 처리방침": "Privacy Policy"};
+const norm=s=>s.replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const i18nEls=[...document.querySelectorAll('header .t, main .t, #s6 .t, .fmTags span, .ltab b, .ltab span, .atab .lb, .morebtn .tx, #menu a')]
+  .filter(el=>!el.closest('#panel') && EN[norm(el.innerHTML)]!==undefined);
+i18nEls.forEach(el=>{ el._ko=el.innerHTML; el._koStyle=el.getAttribute('style')||''; });
+const imgSwap=[['aio0_1','aio0_1_en'],['aio1_4','aio1_4_en'],['aio2_1','aio2_1_en'],['svc_tab0','svc_tab0_en'],['svc_tab1','svc_tab1_en'],['svc_tab2','svc_tab2_en']].map(([k,e])=>{ const img=document.querySelector('img[src^="img/'+k+'.webp"]'); return img&&{key:k,img,ko:img.getAttribute('src'),en:'img/'+e+'.webp?v=1',koStyle:img.getAttribute('style')||''}; }).filter(Boolean);
+const bubGeo={aio0_1:[341,88,413,168],aio1_4:[372,112,444,192],aio2_1:[351,88,423,168]};
+const bubFix=imgSwap.filter(o=>bubGeo[o.key]).map(o=>{ const g=bubGeo[o.key], lay=o.img.closest('.lay'), bd=lay.querySelector('.bd');
+  return {img:o.img,w:g[0],h2:g[1],rw:g[2],rh:g[3],ol:parseFloat(lay.style.left),ot:parseFloat(lay.style.top),layStyle:lay.getAttribute('style'),bdStyle:bd.getAttribute('style')}; });
+const footPlate=document.querySelector('#s6 img.plate'), footPlateKo=footPlate.getAttribute('src');
+const footEls=[...document.querySelectorAll('#s6 .t')]; footEls.forEach(el=>{ el._footKo=el.getAttribute('style')||''; });
+let curLang='ko';
+function setLang(l){
+  if(l===curLang) return; curLang=l;
+  document.documentElement.lang=l; document.documentElement.classList.toggle('en',l==='en');
+  i18nEls.forEach(el=>{ el.innerHTML=el._ko; el.setAttribute('style',el._koStyle); const bg=el.previousElementSibling; if(bg&&bg._koStyle) bg.setAttribute('style',bg._koStyle); });
+  footPlate.setAttribute('src',footPlateKo); footEls.forEach(el=>el.setAttribute('style',el._footKo));
+  imgSwap.forEach(o=>{ o.img.setAttribute('src',o.ko); o.img.setAttribute('style',o.koStyle); }); bubFix.forEach(o=>{ const lay=o.img.closest('.lay'); lay.setAttribute('style',o.layStyle); lay.querySelector('.bd').setAttribute('style',o.bdStyle); });
+  if(l==='en'){
+    const moved=[];
+    i18nEls.forEach(el=>{
+      const g=el.children.length===1 && el.firstElementChild.classList.contains('g');
+      let h=esc(EN[norm(el._ko)]).replace(/\n/g,'<br>');
+      if(g || (el.querySelector('.g') && el.children.length>1)) h='<span class="g">'+h+'</span>';
+      const cs=getComputedStyle(el);
+      if(el.classList.contains('t') && cs.textAlign==='right'){ const right=el.parentElement.clientWidth-(el.offsetLeft+el.offsetWidth); el.innerHTML=h; el.style.left='auto'; el.style.width='auto'; el.style.right=right+'px'; el.style.whiteSpace='nowrap'; return; }
+      el.innerHTML=h;
+      if(el.classList.contains('t') && cs.textAlign==='center' && parseFloat(cs.fontSize)>=30 && el.offsetLeft<1000){ el.style.width='auto'; el.style.textAlign='left'; moved.push(el); }
+    });
+    // 제목 행: 같은 줄 조각은 왼쪽(360)부터 이어 붙임
+    const rows={}; i18nEls.filter(el=>el.classList.contains('t')&&parseFloat(getComputedStyle(el).fontSize)>=30).forEach(el=>{ const k=el.parentElement.dataset.k||'', key=[...document.querySelectorAll('.stage')].indexOf(el.closest('.stage'))+'|'+el.style.top; (rows[key]=rows[key]||[]).push(el); });
+    Object.values(rows).forEach(r=>{ if(!r.some(e=>moved.includes(e))) return; r.sort((a,b)=>parseFloat(a._koStyle.match(/left:(\d+)/)[1])-parseFloat(b._koStyle.match(/left:(\d+)/)[1])); let x=360; r.forEach(e=>{ e.style.left=x+'px'; x+=e.offsetWidth+10; }); });
+    // 칩 배경 폭을 글자에 맞춤 (태그 칩은 오른쪽 끝 고정)
+    i18nEls.forEach(el=>{ const bg=el.previousElementSibling; if(!bg||!bg.classList.contains('chipbg')) return;
+      if(!bg._koStyle) bg._koStyle=bg.getAttribute('style')||'';
+      el.style.width='auto'; const pad=el.offsetLeft-bg.offsetLeft, w=el.offsetWidth+pad*2;
+      if(bg.classList.contains('tag')){ const right=bg.offsetLeft+bg.offsetWidth; bg.style.left=(right-w)+'px'; el.style.left=(right-w+pad)+'px'; }
+      bg.style.width=w+'px'; });
+    // 영문 이미지 (말풍선·기존 서비스 패널)
+    imgSwap.forEach(o=>{ o.img.src=o.en; });
+    bubFix.forEach(o=>{ const lay=o.img.closest('.lay'), bd=lay.querySelector('.bd');
+      lay.style.left=(o.ol+31-32)+'px'; lay.style.top=(o.ot+27-36)+'px'; lay.style.width=o.rw+'px'; lay.style.height=o.rh+'px';
+      bd.style.left='32px'; bd.style.top='36px'; bd.style.width=o.w+'px'; bd.style.height=o.h2+'px'; o.img.style.width=o.rw+'px'; });
+    // 푸터 줄: 피그마 영문 시안 위치 그대로
+    const fpos={'고객 센터':[398,100],'+82-1833-2661':[502,91],'운영 시간':[618,255],'이용약관':[921,122],'개인정보 처리방침':[1068,81],'ⓒ Multicampus':[1169,232]};
+    $$('#s6 .t').forEach(el=>{ if(!el._koStyle) el._koStyle=el.getAttribute('style')||''; const k=Object.keys(fpos).find(k=>(el._ko||el.textContent).startsWith(k)); if(!k) return; el.style.left=fpos[k][0]+'px'; el.style.width=fpos[k][1]+'px'; el.style.textAlign='left'; });
+    footPlate.src='img/footer_fg_en.webp?v=1';
+    // 배너 제목 한 줄
+    i18nEls.filter(el=>el._ko.startsWith('새로운 CiC')).forEach(el=>{ el.style.width='auto'; el.style.whiteSpace='nowrap'; });
+  }
+  $('#langCur').textContent=l==='en'?'English':'한국어';
+  $$('#lang li').forEach(x=>x.classList.toggle('on',x.textContent===(l==='en'?'English':'한국어')));
+  try{ placeCap(); }catch(e){}
+  try{ history.replaceState(null,'',l==='en'?'?lang=en'+location.hash:location.pathname+location.hash); }catch(e){}
+}
+$$('#lang li').forEach(li=>li.addEventListener('click',()=>{ setLang(li.textContent==='English'?'en':'ko'); lang.classList.remove('open'); }));
+document.fonts.ready.then(()=>{ if(new URLSearchParams(location.search).get('lang')==='en') setLang('en'); });
 document.addEventListener('click',()=>lang.classList.remove('open'));
 
 /* ---------- reveal sequence ---------- */
