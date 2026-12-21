@@ -69,6 +69,8 @@ main{position:relative;z-index:1;background:#fff;margin-bottom:334px;box-shadow:
 /* ---------- reveal layers ---------- */
 .chipbg{position:absolute;height:32px;box-sizing:border-box;border-radius:50px;border:1px solid #5b6cf0;background:transparent}
 .chipbg.tag{border:0;border-radius:8px}
+.tagmask{position:absolute;height:34px;border-radius:8px;background:#fff;display:none}
+html.en .tagmask{display:block}
 .lay{position:absolute;opacity:0;transform:translateY(16px);transition:opacity .2s ease,transform .2s ease}
 .lay.in{opacity:1;transform:none;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .lay img{display:block;position:absolute}
@@ -389,6 +391,7 @@ function setLang(l){
     i18nEls.forEach(el=>{ const bg=el.previousElementSibling; if(!bg||!bg.classList.contains('chipbg')) return;
       if(!bg._koStyle) bg._koStyle=bg.getAttribute('style')||'';
       el.style.width='auto'; const pad=el.offsetLeft-bg.offsetLeft, w=el.offsetWidth+pad*2;
+      if(bg.classList.contains('tag') && !bg._mask){ const m=document.createElement('div'); m.className='tagmask'; m.style.cssText='left:'+(bg.offsetLeft-1)+'px;top:'+(bg.offsetTop-1)+'px;width:'+(bg.offsetWidth+2)+'px'; bg.before(m); bg._mask=m; }
       if(bg.classList.contains('tag')){ const right=bg.offsetLeft+bg.offsetWidth; bg.style.left=(right-w)+'px'; el.style.left=(right-w+pad)+'px'; }
       bg.style.width=w+'px'; });
     // 영문 이미지 (말풍선·기존 서비스 패널)
