@@ -360,7 +360,7 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const i18nEls=[...document.querySelectorAll('header .t, main .t, #s6 .t, .fmTags span, .ltab b, .ltab span, .atab .lb, .morebtn .tx, #menu a')]
   .filter(el=>!el.closest('#panel') && EN[norm(el.innerHTML)]!==undefined);
 i18nEls.forEach(el=>{ el._ko=el.innerHTML; el._koStyle=el.getAttribute('style')||''; });
-const imgSwap=['aio0_1','aio1_4','aio2_1','svc_tab0','svc_tab1','svc_tab2','aio0_0','aio0_2','aio1_3','aio1_5','aio1_6','aio2_0','aio2_2','aio2_3','ln_screen0','ln_screen1','ln_screen2','ln_screen3','ln_card0','ln_card1','ln_card2','ln_card3','forme_img1','forme_img2'].map(k=>{ const img=document.querySelector('img[src^="img/'+k+'.webp"]'); return img&&{key:k,img,ko:img.getAttribute('src'),en:'img/'+k+'_en.webp?v=2',koStyle:img.getAttribute('style')||''}; }).filter(Boolean);
+const imgSwap=['aio0_1','aio1_4','aio2_1','svc_tab0','svc_tab1','svc_tab2','aio0_0','aio0_2','aio1_3','aio1_5','aio1_6','aio2_0','aio2_2','aio2_3','ln_screen0','ln_screen1','ln_screen2','ln_screen3','ln_card0','ln_card1','ln_card2','ln_card3','forme_img1','forme_img2'].map(k=>{ const img=document.querySelector('img[src^="img/'+k+'.webp"]'); return img&&{key:k,img,ko:img.getAttribute('src'),en:'img/'+k+'_en.webp?v=3',koStyle:img.getAttribute('style')||''}; }).filter(Boolean);
 // 영문 캡처 중 크기·위치가 국문과 다른 것 (피그마 PC 영문 기준): [lay left, top, width, height, bd left, top, width, height]
 const enGeo={aio1_3:[465,61,702,439],aio2_0:[465,61,702,439],
   aio0_2:[416.4,234,773.3,256.2,21.6,18,730,213],aio1_5:[416,39,774,152.1,22,18,730,108.1],aio1_6:[416,389,509.4,111,22,18,465.4,80.8],
