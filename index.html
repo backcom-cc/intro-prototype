@@ -360,7 +360,13 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const i18nEls=[...document.querySelectorAll('header .t, main .t, #s6 .t, .fmTags span, .ltab b, .ltab span, .atab .lb, .morebtn .tx, #menu a')]
   .filter(el=>!el.closest('#panel') && EN[norm(el.innerHTML)]!==undefined);
 i18nEls.forEach(el=>{ el._ko=el.innerHTML; el._koStyle=el.getAttribute('style')||''; });
-const imgSwap=[['aio0_1','aio0_1_en'],['aio1_4','aio1_4_en'],['aio2_1','aio2_1_en'],['svc_tab0','svc_tab0_en'],['svc_tab1','svc_tab1_en'],['svc_tab2','svc_tab2_en']].map(([k,e])=>{ const img=document.querySelector('img[src^="img/'+k+'.webp"]'); return img&&{key:k,img,ko:img.getAttribute('src'),en:'img/'+e+'.webp?v=1',koStyle:img.getAttribute('style')||''}; }).filter(Boolean);
+const imgSwap=['aio0_1','aio1_4','aio2_1','svc_tab0','svc_tab1','svc_tab2','aio0_0','aio0_2','aio1_3','aio1_5','aio1_6','aio2_0','aio2_2','aio2_3','ln_screen0','ln_screen1','ln_screen2','ln_screen3','ln_card0','ln_card1','ln_card2','ln_card3','forme_img1','forme_img2'].map(k=>{ const img=document.querySelector('img[src^="img/'+k+'.webp"]'); return img&&{key:k,img,ko:img.getAttribute('src'),en:'img/'+k+'_en.webp?v=2',koStyle:img.getAttribute('style')||''}; }).filter(Boolean);
+// 영문 캡처 중 크기·위치가 국문과 다른 것 (피그마 PC 영문 기준): [lay left, top, width, height, bd left, top, width, height]
+const enGeo={aio1_3:[465,61,702,439],aio2_0:[465,61,702,439],
+  aio0_2:[416.4,234,773.3,256.2,21.6,18,730,213],aio1_5:[416,39,774,152.1,22,18,730,108.1],aio1_6:[416,389,509.4,111,22,18,465.4,80.8],
+  aio2_2:[706,63,492.2,242.3,22,18,448.2,198.3],aio2_3:[706,270,491,207.5,22,18,447,163.5],
+  ln_card2:[null,null,344,84,0,0,344,84],ln_card3:[null,null,196,305,0,0,196,305]};
+const geoFix=imgSwap.filter(o=>enGeo[o.key]).map(o=>{ const lay=o.img.closest('.lay'), bd=lay&&lay.querySelector('.bd'); return {o,g:enGeo[o.key],lay,bd,layStyle:lay&&lay.getAttribute('style'),bdStyle:bd&&bd.getAttribute('style')}; });
 const bubGeo={aio0_1:[341,88,413,168],aio1_4:[372,112,444,192],aio2_1:[351,88,423,168]};
 const bubFix=imgSwap.filter(o=>bubGeo[o.key]).map(o=>{ const g=bubGeo[o.key], lay=o.img.closest('.lay'), bd=lay.querySelector('.bd');
   return {img:o.img,w:g[0],h2:g[1],rw:g[2],rh:g[3],ol:parseFloat(lay.style.left),ot:parseFloat(lay.style.top),layStyle:lay.getAttribute('style'),bdStyle:bd.getAttribute('style')}; });
@@ -372,7 +378,7 @@ function setLang(l){
   document.documentElement.lang=l; document.documentElement.classList.toggle('en',l==='en');
   i18nEls.forEach(el=>{ el.innerHTML=el._ko; el.setAttribute('style',el._koStyle); const bg=el.previousElementSibling; if(bg&&bg._koStyle) bg.setAttribute('style',bg._koStyle); });
   footPlate.setAttribute('src',footPlateKo); footEls.forEach(el=>el.setAttribute('style',el._footKo));
-  imgSwap.forEach(o=>{ o.img.setAttribute('src',o.ko); o.img.setAttribute('style',o.koStyle); }); bubFix.forEach(o=>{ const lay=o.img.closest('.lay'); lay.setAttribute('style',o.layStyle); lay.querySelector('.bd').setAttribute('style',o.bdStyle); });
+  imgSwap.forEach(o=>{ o.img.setAttribute('src',o.ko); o.img.setAttribute('style',o.koStyle); }); bubFix.forEach(o=>{ const lay=o.img.closest('.lay'); lay.setAttribute('style',o.layStyle); lay.querySelector('.bd').setAttribute('style',o.bdStyle); }); geoFix.forEach(f=>{ if(f.lay) f.lay.setAttribute('style',f.layStyle); if(f.bd) f.bd.setAttribute('style',f.bdStyle); });
   if(l==='en'){
     const moved=[];
     i18nEls.forEach(el=>{
@@ -396,6 +402,13 @@ function setLang(l){
       bg.style.width=w+'px'; });
     // 영문 이미지 (말풍선·기존 서비스 패널)
     imgSwap.forEach(o=>{ o.img.src=o.en; });
+    geoFix.forEach(({o,g,lay,bd})=>{ const px=v=>v+'px';
+      if(g[0]!=null){ lay.style.left=px(g[0]); lay.style.top=px(g[1]); }
+      lay.style.width=px(g[2]); lay.style.height=px(g[3]);
+      if(o.key.startsWith('ln_card')){ o.img.style.width=px(g[2]-16); o.img.style.height=px(g[3]-16); }
+      else o.img.style.width=px(g[2]);
+      if(bd && g.length>4){ bd.style.left=px(g[4]); bd.style.top=px(g[5]); bd.style.width=px(g[6]); bd.style.height=px(g[7]); } });
+    imgSwap.filter(o=>o.key==='svc_tab2').forEach(o=>{ o.img.style.height='578px'; });
     bubFix.forEach(o=>{ const lay=o.img.closest('.lay'), bd=lay.querySelector('.bd');
       lay.style.left=(o.ol+31-32)+'px'; lay.style.top=(o.ot+27-36)+'px'; lay.style.width=o.rw+'px'; lay.style.height=o.rh+'px';
       bd.style.left='32px'; bd.style.top='36px'; bd.style.width=o.w+'px'; bd.style.height=o.h2+'px'; o.img.style.width=o.rw+'px'; });
