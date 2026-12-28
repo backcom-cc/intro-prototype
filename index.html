@@ -110,7 +110,7 @@ html.en .tagmask{display:block}
 .ltab.on{cursor:default}
 #lnRail{position:absolute;left:0;top:0;width:1px;height:580px;background:linear-gradient(180deg,rgba(229,229,230,0) 0%,#e5e5e6 20%,#e5e5e6 80%,rgba(229,229,230,0) 100%)}
 #s3 .lnS{opacity:0;z-index:0;transition:opacity .5s ease}#s3 .lnS.prev{opacity:1;z-index:1;transition:none}#s3 .lnS.on{opacity:1;z-index:2}#s3 .lnL{z-index:3}
-#lnProg{position:absolute;left:0;top:36px;width:3px;height:112px;background:#222;transition:top .6s cubic-bezier(.65,0,.25,1)}
+#lnProg{position:absolute;left:0;top:36px;width:3px;height:112px;background:#222;transition:top .6s cubic-bezier(.65,0,.25,1),height .6s cubic-bezier(.65,0,.25,1)}
 
 /* ---------- vertical accordion ---------- */
 /* ---------- accordion (old) ---------- */
@@ -464,8 +464,10 @@ function watch(el,fn,th=.35){new IntersectionObserver(es=>fn(es[0].isIntersectin
 
 /* Learning */
 (()=>{const tabs=$$('.ltab'), prog=$('#lnProg'), scr=$$('#s3 .lnS'), L=$$('#s3 .lnL'); let shown=false, lt;
+  const syncProg=k=>{const t=tabs[k]; prog.style.top=(36+t.offsetTop)+'px'; prog.style.height=t.offsetHeight+'px';};
+  new ResizeObserver(()=>syncProg(c.cur||0)).observe($('#lnList'));
   const c=controller({root:$('#lnWrap'),count:4,
-    show:k=>{tabs.forEach((t,j)=>t.classList.toggle('on',j===k)); scr.forEach((s,j)=>{s.classList.toggle('prev',s.classList.contains('on')&&j!==k); s.classList.toggle('on',j===k);}); clearTimeout(scr.t); scr.t=setTimeout(()=>scr.forEach(s=>s.classList.remove('prev')),520); prog.style.top=(36+132*k)+'px'; hide(L); clearTimeout(lt); if(shown) lt=setTimeout(()=>reveal([L[k]]),260);}});
+    show:k=>{tabs.forEach((t,j)=>t.classList.toggle('on',j===k)); scr.forEach((s,j)=>{s.classList.toggle('prev',s.classList.contains('on')&&j!==k); s.classList.toggle('on',j===k);}); clearTimeout(scr.t); scr.t=setTimeout(()=>scr.forEach(s=>s.classList.remove('prev')),520); syncProg(k); hide(L); clearTimeout(lt); if(shown) lt=setTimeout(()=>reveal([L[k]]),260);}});
   tabs.forEach((t,k)=>t.addEventListener('click',()=>{ if(k!==c.cur) c.go(k); }));
   watch($('#lnWrap'),v=>{c.setVisible(v); if(v&&!shown){shown=true;reveal([L[c.cur||0]]);}},.3);
 })();
