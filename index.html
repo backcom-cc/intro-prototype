@@ -203,8 +203,8 @@ html.en .fmTags{flex-wrap:wrap;width:520px;row-gap:8px}
 <img class="fmImg" src="img/forme_img1.webp?v=1" alt="" style="left:360px;top:640px">
 <div class="t" id="fm2t" style="left:1020px;top:695px;width:540px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;color:#222;">다양한 관점의 큐레이션</div>
 <div class="t" id="fm2d" style="left:1020px;top:755px;width:540px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;color:#585d72;">AI가 수강 이력·관심사·직무를 분석해<br>나에게 필요한 학습을 주제별로 추천해요.</div>
-<div class="fmTags" id="fm2g" style="left:1020px;top:827px"><span>검색이력 분석</span><span>학습이력 분석</span><span>관심사 맞춤 추천</span></div>
-<div class="t" id="fm2n" style="left:1020px;top:903px;width:540px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:500;color:#898d9c;">※ 각 사 보안 정책에 따라 추천 학습 범위 상이</div>
+<div class="fmTags" id="fm2g" style="left:1020px;top:833px"><span>검색이력 분석</span><span>학습이력 분석</span><span>관심사 맞춤 추천</span></div>
+<div class="t" id="fm2n" style="left:1020px;top:877px;width:540px;font-size:15px;line-height:20px;letter-spacing:-0.4px;font-weight:500;color:#898d9c;">※ 각 사 보안 정책에 따라 추천 학습 범위 상이</div>
 <img class="fmImg" src="img/forme_img2.webp?v=2" alt="" style="left:960px;top:1014px">
 <div class="t" style="left:360px;top:1098px;width:540px;font-size:29px;line-height:36px;letter-spacing:-0.9px;font-weight:700;color:#222;">개인화 학습과 활동 지원</div>
 <div class="t" style="left:360px;top:1158px;width:540px;font-size:17px;line-height:24px;letter-spacing:-0.5px;font-weight:500;color:#585d72;">자주 쓰는 메뉴와 캠퍼스를 바로가기로 구성해<br>나만의 학습 홈을 만들 수 있어요.</div>
@@ -411,7 +411,7 @@ function setLang(l){
       else o.img.style.width=px(g[2]);
       if(bd && g.length>4){ bd.style.left=px(g[4]); bd.style.top=px(g[5]); bd.style.width=px(g[6]); bd.style.height=px(g[7]); } });
     imgSwap.filter(o=>o.key==='svc_tab2').forEach(o=>{ o.img.style.height='578px'; });
-    { const t={fm2t:685,fm2d:745,fm2g:817,fm2n:893}; for(const k in t){ const e=document.getElementById(k); if(e) e.style.top=t[k]+'px'; } }
+    { const t={fm2t:685,fm2d:745,fm2g:823,fm2n:867}; for(const k in t){ const e=document.getElementById(k); if(e) e.style.top=t[k]+'px'; } }
     bubFix.forEach(o=>{ const lay=o.img.closest('.lay'), bd=lay.querySelector('.bd');
       lay.style.left=(o.ol+31-32)+'px'; lay.style.top=(o.ot+27-36)+'px'; lay.style.width=o.rw+'px'; lay.style.height=o.rh+'px';
       bd.style.left='32px'; bd.style.top='36px'; bd.style.width=o.w+'px'; bd.style.height=o.h2+'px'; o.img.style.width=o.rw+'px'; });
